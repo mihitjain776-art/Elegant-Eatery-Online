@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { MENU_ITEMS } from "@/data/menu";
 
 export default function Home() {
-  const featuredItems = MENU_ITEMS.filter(i => ['m2', 's3', 'd3'].includes(i.id));
+  const featuredItems = MENU_ITEMS.filter(i => ['feat-pizza', 'feat-thali', 'feat-drinks'].includes(i.id));
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -25,9 +25,6 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: "easeOut" }}
           >
-            <span className="text-accent tracking-[0.3em] uppercase text-sm font-semibold mb-6 block">
-              Est. 1994
-            </span>
             <h1 className="font-display text-5xl md:text-7xl lg:text-8xl text-white font-bold mb-6 drop-shadow-lg leading-tight">
               A Taste of <br/> <span className="italic font-normal text-primary-foreground">Elegance</span>
             </h1>
@@ -113,7 +110,7 @@ export default function Home() {
             <blockquote className="font-display text-3xl md:text-5xl font-style: italic leading-relaxed max-w-4xl mx-auto">
               "Cooking is an art, but dining is an experience. We strive to make every moment unforgettable."
             </blockquote>
-            <p className="mt-8 tracking-widest uppercase text-accent font-semibold text-sm">Chef Jean-Luc</p>
+            <p className="mt-8 tracking-widest uppercase text-accent font-semibold text-sm">Chef Mohan Lal</p>
           </motion.div>
         </div>
       </section>

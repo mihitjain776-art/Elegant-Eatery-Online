@@ -28,4 +28,8 @@ export const MENU_ITEMS: MenuItem[] = [
   { id: 'dr2', category: 'Drinks', name: 'Vin Rouge Maison', description: 'A robust, velvety Cabernet Sauvignon from our private cellar (Glass).', price: 15.00 },
   { id: 'dr3', category: 'Drinks', name: 'Vin Blanc Maison', description: 'A crisp, oak-aged Chardonnay with notes of orchard fruit (Glass).', price: 14.00 },
   { id: 'dr4', category: 'Drinks', name: 'Artisan Espresso', description: 'Freshly pulled double shot of our signature dark roast.', price: 5.00 },
+
+  { id: 'feat-pizza', category: 'Mains', name: 'Pizzas', description: 'Stone-baked pizzas crafted with a perfectly crispy crust, rich tomato sauce, and your choice of classic or signature toppings.', price: 14.99 },
+  { id: 'feat-thali', category: 'Mains', name: 'Thali', description: 'A wholesome Indian platter featuring dal, sabzi, rice, roti, raita, and achaar — a complete and satisfying meal.', price: 12.99 },
+  { id: 'feat-drinks', category: 'Drinks', name: 'Drinks', description: 'Refreshing beverages from chilled lassi and fresh juices to cold drinks — the perfect complement to your meal.', price: 4.99 },
 ];
