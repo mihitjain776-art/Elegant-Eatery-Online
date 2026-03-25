@@ -1,0 +1,26 @@
+packages:
+  "framer-motion": "For elegant page transitions and staggered list animations."
+  "react-hook-form": "For robust checkout form state management."
+  "@hookform/resolvers": "For Zod validation integration with react-hook-form."
+  "zod": "For strict schema validation on the checkout form."
+  "clsx": "For conditional class name merging."
+  "tailwind-merge": "For merging Tailwind classes safely."
+
+images:
+  - path: "artifacts/restaurant/public/images/hero-dining.png"
+    description: "Elegant fine dining restaurant interior, warm ambient lighting, crisp white tablecloths, sparkling crystal glasses, subtle deep burgundy and gold accents, cinematic depth of field, sophisticated timeless atmosphere"
+    aspect_ratio: "16:9"
+  - path: "artifacts/restaurant/public/images/logo-mark.png"
+    description: "Minimalist elegant monogram logo 'LM' in shimmering gold on a rich dark burgundy background, classic sophisticated serif typography, luxury brand style"
+    aspect_ratio: "1:1"
+  - path: "artifacts/restaurant/public/images/pattern-bg.png"
+    description: "Subtle elegant damask or floral seamless background texture in very light warm cream colors, low contrast, sophisticated wallpaper style"
+    aspect_ratio: "16:9"
+  - path: "artifacts/restaurant/public/images/dish-placeholder.png"
+    description: "A beautifully plated gourmet dish from top down view, abstract high-end culinary presentation, dark plate, warm lighting, garnishes, soft focus background"
+    aspect_ratio: "4:3"
+
+notes:
+  - "The Cart state is managed globally via React Context to persist across pages."
+  - "The API integration uses the generated @workspace/api-client-react hooks."
+  - "Menu items are hardcoded in the frontend as requested."

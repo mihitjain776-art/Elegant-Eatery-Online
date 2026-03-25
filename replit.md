@@ -48,6 +48,17 @@ Every package extends `tsconfig.base.json` which sets `composite: true`. The roo
 - `pnpm run build` — runs `typecheck` first, then recursively runs `build` in all packages that define it
 - `pnpm run typecheck` — runs `tsc --build --emitDeclarationOnly` using project references
 
+## Artifacts
+
+### `artifacts/restaurant` — Restaurant Website
+- React + Vite frontend at `/` (preview path)
+- "La Maison" restaurant with classic elegant design
+- Pages: Home (hero, featured dishes), Menu (by category tabs), Checkout (address + payment), Order Confirmation
+- Cart managed via React Context (CartContext)
+- Connects to POST /api/orders to place orders
+- Uses framer-motion for animations, react-hook-form + zod for checkout validation
+- AI-generated images in `public/images/`
+
 ## Packages
 
 ### `artifacts/api-server` (`@workspace/api-server`)
