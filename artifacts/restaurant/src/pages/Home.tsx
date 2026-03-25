@@ -114,7 +114,21 @@ export default function Home() {
             viewport={{ once: true }}
             transition={{ duration: 1 }}
           >
-            <img src={`${import.meta.env.BASE_URL}images/logo-mark.png`} alt="Icon" className="w-16 h-16 mx-auto mb-8 rounded-full border-2 border-accent/50" />
+            <div className="w-16 h-16 mx-auto mb-8 rounded-full border-2 border-accent/50 flex items-center justify-center bg-white/10 backdrop-blur-sm shadow-lg">
+              <span
+                style={{
+                  fontFamily: "Georgia, 'Times New Roman', serif",
+                  fontStyle: "italic",
+                  fontWeight: 700,
+                  fontSize: "1.5rem",
+                  letterSpacing: "-0.03em",
+                  color: "hsl(var(--accent))",
+                  lineHeight: 1,
+                }}
+              >
+                MB
+              </span>
+            </div>
             <blockquote className="font-display text-3xl md:text-5xl font-style: italic leading-relaxed max-w-4xl mx-auto">
               "खाना बनाना एक कला है, लेकिन खाना खाना एक अनुभव। हम हर पल को यादगार बनाने का प्रयास करते हैं।"
             </blockquote>

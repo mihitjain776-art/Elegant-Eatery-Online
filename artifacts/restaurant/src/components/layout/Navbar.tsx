@@ -45,11 +45,24 @@ export function Navbar() {
           href="/" 
           className="font-display text-2xl md:text-3xl font-bold tracking-wider text-primary flex items-center gap-3"
         >
-          <img 
-            src={`${import.meta.env.BASE_URL}images/logo-mark.png`} 
-            alt="Mannat Dhaba Logo" 
-            className="w-8 h-8 md:w-10 md:h-10 rounded-full object-cover shadow-sm"
-          />
+          <span
+            className="w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center shadow-md shrink-0 border-2 border-primary"
+            style={{ background: "hsl(var(--primary))" }}
+          >
+            <span
+              style={{
+                fontFamily: "Georgia, 'Times New Roman', serif",
+                fontStyle: "italic",
+                fontWeight: 700,
+                fontSize: "1rem",
+                letterSpacing: "-0.03em",
+                color: "hsl(var(--primary-foreground))",
+                lineHeight: 1,
+              }}
+            >
+              MB
+            </span>
+          </span>
           MANNAT DHABA
         </Link>
 
