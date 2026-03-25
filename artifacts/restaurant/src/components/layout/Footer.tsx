@@ -7,7 +7,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
           
           <div className="space-y-4">
-            <h3 className="font-display text-2xl font-bold text-accent tracking-widest uppercase">La Maison</h3>
+            <h3 className="font-display text-2xl font-bold text-accent tracking-widest uppercase">Mannat Dhaba</h3>
             <p className="text-secondary-foreground/70 text-sm leading-relaxed max-w-xs mx-auto md:mx-0">
               A timeless culinary experience blending classic techniques with modern elegance. Join us for a memorable evening.
             </p>
@@ -16,10 +16,9 @@ export function Footer() {
           <div className="space-y-4">
             <h4 className="font-display text-xl font-semibold mb-4">Contact</h4>
             <div className="text-secondary-foreground/70 text-sm space-y-2">
-              <p>123 Culinary Avenue, Food District</p>
-              <p>New York, NY 10001</p>
-              <p className="pt-2 text-accent">reservations@lamaison.com</p>
-              <p>+1 (555) 123-4567</p>
+              <p>Jaipur Road, Kekri</p>
+              <p>Rajasthan</p>
+              <p className="pt-2 text-accent">info@mannatdhaba.com</p>
             </div>
           </div>
 
@@ -35,7 +34,7 @@ export function Footer() {
         </div>
         
         <div className="mt-16 pt-8 border-t border-white/10 text-center text-sm text-secondary-foreground/50">
-          <p>&copy; {new Date().getFullYear()} La Maison Restaurant. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Mannat Dhaba. All rights reserved.</p>
         </div>
       </div>
     </footer>

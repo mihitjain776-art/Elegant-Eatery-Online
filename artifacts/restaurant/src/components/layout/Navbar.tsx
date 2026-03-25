@@ -47,10 +47,10 @@ export function Navbar() {
         >
           <img 
             src={`${import.meta.env.BASE_URL}images/logo-mark.png`} 
-            alt="La Maison Logo" 
+            alt="Mannat Dhaba Logo" 
             className="w-8 h-8 md:w-10 md:h-10 rounded-full object-cover shadow-sm"
           />
-          LA MAISON
+          MANNAT DHABA
         </Link>
 
         {/* Desktop Nav */}
