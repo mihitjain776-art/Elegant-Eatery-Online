@@ -4,6 +4,12 @@ import { motion } from "framer-motion";
 import { MENU_ITEMS } from "@/data/menu";
 import { formatCurrency } from "@/lib/utils";
 
+const FEATURED_CATEGORY_LINKS: Record<string, string> = {
+  'feat-pizza': '/menu?category=Pizza',
+  'feat-thali': '/menu?category=Thali',
+  'feat-drinks': '/menu?category=Drinks',
+};
+
 export default function Home() {
   const featuredItems = MENU_ITEMS.filter(i => ['feat-pizza', 'feat-thali', 'feat-drinks'].includes(i.id));
 
@@ -56,8 +62,8 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {featuredItems.map((item, index) => (
+              <Link key={item.id} href={FEATURED_CATEGORY_LINKS[item.id] || '/menu'}>
               <motion.div 
-                key={item.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -82,6 +88,7 @@ export default function Home() {
                   </div>
                 </div>
               </motion.div>
+              </Link>
             ))}
           </div>
           

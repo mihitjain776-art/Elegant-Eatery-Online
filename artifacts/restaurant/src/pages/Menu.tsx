@@ -1,16 +1,31 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ShoppingBag, Check } from "lucide-react";
 import { MENU_CATEGORIES, MENU_ITEMS, MenuItem } from "@/data/menu";
 import { useCart } from "@/context/CartContext";
 import { Button } from "@/components/ui/Button";
 import { formatCurrency, cn } from "@/lib/utils";
+import { useSearch } from "wouter";
 
 export default function Menu() {
-  const [activeCategory, setActiveCategory] = useState<typeof MENU_CATEGORIES[number]>("Starters");
+  const search = useSearch();
+  const categoryFromUrl = new URLSearchParams(search).get("category") as typeof MENU_CATEGORIES[number] | null;
+  const initialCategory = categoryFromUrl && (MENU_CATEGORIES as readonly string[]).includes(categoryFromUrl)
+    ? categoryFromUrl
+    : "Starters";
+  const [activeCategory, setActiveCategory] = useState<typeof MENU_CATEGORIES[number]>(initialCategory);
+
+  useEffect(() => {
+    const cat = new URLSearchParams(search).get("category") as typeof MENU_CATEGORIES[number] | null;
+    if (cat && (MENU_CATEGORIES as readonly string[]).includes(cat)) {
+      setActiveCategory(cat);
+    }
+  }, [search]);
   const { addToCart, items: cartItems } = useCart();
 
-  const filteredItems = MENU_ITEMS.filter((item) => item.category === activeCategory);
+  const filteredItems = MENU_ITEMS.filter(
+    (item) => item.category === activeCategory && !item.id.startsWith('feat-')
+  );
 
   const getCartQuantity = (id: string) => {
     return cartItems.find((item) => item.id === id)?.quantity || 0;
