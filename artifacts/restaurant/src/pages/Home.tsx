@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/Button";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { MENU_ITEMS } from "@/data/menu";
+import { formatCurrency } from "@/lib/utils";
 
 export default function Home() {
   const featuredItems = MENU_ITEMS.filter(i => ['feat-pizza', 'feat-thali', 'feat-drinks'].includes(i.id));
@@ -29,7 +30,7 @@ export default function Home() {
               A Taste of <br/> <span className="italic font-normal text-primary-foreground">Elegance</span>
             </h1>
             <p className="text-lg md:text-xl text-white/90 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
-              Experience culinary artistry in a timeless setting. Where classic tradition meets modern sophistication.
+              एक अनूठे माहौल में पाककला का जादू अनुभव करें। जहाँ परंपरा और आधुनिकता का खूबसूरत मिलन होता है।
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Link href="/menu">
@@ -71,7 +72,7 @@ export default function Home() {
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute top-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-bold text-primary shadow-sm">
-                      ${item.price.toFixed(2)}
+                      {formatCurrency(item.price)}
                     </div>
                   </div>
                   <div className="p-6 text-center">
@@ -108,7 +109,7 @@ export default function Home() {
           >
             <img src={`${import.meta.env.BASE_URL}images/logo-mark.png`} alt="Icon" className="w-16 h-16 mx-auto mb-8 rounded-full border-2 border-accent/50" />
             <blockquote className="font-display text-3xl md:text-5xl font-style: italic leading-relaxed max-w-4xl mx-auto">
-              "Cooking is an art, but dining is an experience. We strive to make every moment unforgettable."
+              "खाना बनाना एक कला है, लेकिन खाना खाना एक अनुभव। हम हर पल को यादगार बनाने का प्रयास करते हैं।"
             </blockquote>
             <p className="mt-8 tracking-widest uppercase text-accent font-semibold text-sm">Chef Mohan Lal</p>
           </motion.div>
