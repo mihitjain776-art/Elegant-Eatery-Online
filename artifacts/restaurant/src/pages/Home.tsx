@@ -77,16 +77,26 @@ export default function Home() {
       : (CATEGORY_DESC_EN[cat] ?? "");
 
   return (
-    <div className="flex flex-col min-h-screen">
-      {/* Hero */}
-      <section className="relative h-[60vh] min-h-[400px] flex items-center justify-center overflow-hidden">
+    /* Texture is the true base layer of the whole page */
+    <div
+      className="flex flex-col min-h-screen"
+      style={{
+        backgroundImage: `url(${import.meta.env.BASE_URL}images/texture-bg.jpg)`,
+        backgroundSize: "600px auto",
+        backgroundRepeat: "repeat",
+        backgroundAttachment: "fixed",
+      }}
+    >
+      {/* Hero — photo dissolves into texture below */}
+      <section className="relative h-[65vh] min-h-[420px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
             src={`${import.meta.env.BASE_URL}images/hero-dining.png`}
             alt="Elegant dining room"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-background" />
+          {/* Fades the photo transparent at the bottom — texture shows through */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/55 to-transparent" />
         </div>
         <div className="relative z-10 text-center px-4 max-w-3xl mx-auto mt-16">
           <motion.div
@@ -95,7 +105,7 @@ export default function Home() {
             transition={{ duration: 1, ease: "easeOut" }}
           >
             <h1
-              className="font-display text-5xl md:text-7xl text-white font-bold mb-4 drop-shadow-lg leading-tight"
+              className="font-display text-5xl md:text-7xl text-white font-bold mb-5 drop-shadow-lg leading-tight"
               style={lang === "hi" ? { fontFamily: "'Yatra One', serif", fontWeight: 400 } : {}}
             >
               {t.heroLine1} <br />
@@ -106,24 +116,34 @@ export default function Home() {
                 {t.heroLine2}
               </span>
             </h1>
-            <p className="text-base md:text-lg text-white/85 max-w-xl mx-auto font-light leading-relaxed">
-              {t.heroSub}
-            </p>
+
+            {/* Tagline with ornamental border treatment */}
+            <div className="inline-flex flex-col items-center gap-1.5 max-w-lg mx-auto">
+              <div className="flex items-center gap-2 w-full">
+                <div className="flex-1 h-px bg-accent/70" />
+                <span className="text-accent text-xs">✦</span>
+                <div className="flex-1 h-px bg-accent/70" />
+              </div>
+              <p
+                className="text-sm md:text-base text-white/90 font-light leading-relaxed tracking-wide px-4"
+                style={{ textShadow: "0 1px 8px rgba(0,0,0,0.6)" }}
+              >
+                {t.heroSub}
+              </p>
+              <div className="flex items-center gap-2 w-full">
+                <div className="flex-1 h-px bg-accent/70" />
+                <span className="text-accent text-xs">✦</span>
+                <div className="flex-1 h-px bg-accent/70" />
+              </div>
+            </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Categories with texture */}
-      <section
-        className="py-12 relative"
-        style={{
-          backgroundImage: `url(${import.meta.env.BASE_URL}images/texture-bg.jpg)`,
-          backgroundSize: "600px auto",
-          backgroundRepeat: "repeat",
-        }}
-      >
-        {/* Soft overlay so texture doesn't overpower */}
-        <div className="absolute inset-0 bg-background/70" />
+      {/* Categories — sits directly on the texture (no second background needed) */}
+      <section className="py-12 relative">
+        {/* Light wash so cards read clearly against texture */}
+        <div className="absolute inset-0 bg-background/60" />
 
         <div className="relative z-10 container mx-auto px-4 max-w-2xl">
           <div className="text-center mb-8">
