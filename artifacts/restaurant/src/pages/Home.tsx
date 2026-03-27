@@ -2,81 +2,83 @@ import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 import { MENU_ITEMS, MENU_CATEGORIES, toSlug } from "@/data/menu";
+import { useLang } from "@/context/LanguageContext";
+import { UI, CATEGORY_NAME_HI, CATEGORY_DESC_HI } from "@/data/translations";
 
 const CATEGORY_EMOJI: Record<string, string> = {
-  "Beverages": "☕",
+  Beverages: "☕",
   "Maggi Special": "🍜",
   "Italian Cafe": "🫖",
   "Tandoori Tikka": "🔥",
   "South Indian": "🥥",
   "Desi Snack": "🥘",
-  "Mocktails": "🍹",
+  Mocktails: "🍹",
   "Sandwich & Burgers": "🍔",
-  "Pizzeria": "🍕",
-  "Pasta": "🍝",
-  "Shakes": "🥤",
-  "Desserts": "🍫",
-  "Soup": "🥣",
-  "Chinese": "🥢",
+  Pizzeria: "🍕",
+  Pasta: "🍝",
+  Shakes: "🥤",
+  Desserts: "🍫",
+  Soup: "🥣",
+  Chinese: "🥢",
   "Mini Meal": "🍱",
   "Salad & Papad": "🥗",
-  "Raita": "🥛",
+  Raita: "🥛",
   "Dal Main Course": "🍲",
   "Special Paneer": "🧀",
   "Indian Special": "🍛",
   "Rajasthani Special": "👑",
   "Golden Rice": "🍚",
-  "Tandoor": "🫓",
+  Tandoor: "🫓",
   "Ice Cream": "🍦",
   "Special Combos": "🎯",
 };
 
-const CATEGORY_DESCRIPTION: Record<string, string> = {
-  "Beverages": "Hot & cold drinks to refresh you",
+const CATEGORY_DESC_EN: Record<string, string> = {
+  Beverages: "Hot & cold drinks to refresh you",
   "Maggi Special": "Our signature butter maggi",
   "Italian Cafe": "Hot coffee, cold brews & chocolate specials",
   "Tandoori Tikka": "Clay-oven grilled tikka platters",
   "South Indian": "Idli, vada & masala specials",
   "Desi Snack": "Crispy snacks & Indian street bites",
-  "Mocktails": "Chilled mocktails, all at ₹99",
+  Mocktails: "Chilled mocktails, all at ₹99",
   "Sandwich & Burgers": "Grilled sandwiches & loaded burgers",
-  "Pizzeria": "Stone-baked pizzas with classic toppings",
-  "Pasta": "Red, white & pink sauce pastas",
-  "Shakes": "Thick fruit & flavour shakes, all at ₹138",
-  "Desserts": "Sweet endings to your meal",
-  "Soup": "Warm soups, all at ₹99",
-  "Chinese": "Noodles, fried dishes & spicy Indo-Chinese",
+  Pizzeria: "Stone-baked pizzas with classic toppings",
+  Pasta: "Red, white & pink sauce pastas",
+  Shakes: "Thick fruit & flavour shakes, all at ₹138",
+  Desserts: "Sweet endings to your meal",
+  Soup: "Warm soups, all at ₹99",
+  Chinese: "Noodles, fried dishes & spicy Indo-Chinese",
   "Mini Meal": "Complete mini meals at ₹138",
   "Salad & Papad": "Fresh salads, crunchy papads",
-  "Raita": "Yogurt-based sides & plain dahi",
+  Raita: "Yogurt-based sides & plain dahi",
   "Dal Main Course": "Dal fry, tadka & dhaba-style dals",
   "Special Paneer": "Rich paneer gravies & specialties",
   "Indian Special": "Koftas, mushroom, soya & more",
   "Rajasthani Special": "Authentic flavours from Rajasthan",
   "Golden Rice": "Pulao, biryani & flavoured rice",
-  "Tandoor": "Rotis, naans & tandoor breads",
+  Tandoor: "Rotis, naans & tandoor breads",
   "Ice Cream": "Scoops & sundae flavours",
   "Special Combos": "Value combo platters for sharing",
 };
 
-const PALETTE = [
-  "from-orange-50 to-amber-100 border-orange-200",
-  "from-blue-50 to-sky-100 border-blue-200",
-  "from-rose-50 to-pink-100 border-rose-200",
-  "from-green-50 to-emerald-100 border-green-200",
-  "from-purple-50 to-violet-100 border-purple-200",
-  "from-yellow-50 to-yellow-100 border-yellow-200",
-  "from-teal-50 to-cyan-100 border-teal-200",
-  "from-red-50 to-rose-100 border-red-200",
-];
-
 export default function Home() {
+  const { lang } = useLang();
+  const t = UI[lang];
+
   const getItemCount = (category: string) =>
     MENU_ITEMS.filter((i) => i.category === category).length;
 
+  const categoryName = (cat: string) =>
+    lang === "hi" ? (CATEGORY_NAME_HI[cat] ?? cat) : cat;
+
+  const categoryDesc = (cat: string) =>
+    lang === "hi"
+      ? (CATEGORY_DESC_HI[cat] ?? "")
+      : (CATEGORY_DESC_EN[cat] ?? "");
+
   return (
     <div className="flex flex-col min-h-screen">
-      {/* Hero Section */}
+      {/* Hero */}
       <section className="relative h-[60vh] min-h-[400px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
@@ -93,22 +95,32 @@ export default function Home() {
             transition={{ duration: 1, ease: "easeOut" }}
           >
             <h1 className="font-display text-5xl md:text-7xl text-white font-bold mb-4 drop-shadow-lg leading-tight">
-              A Taste of <br />
-              <span className="italic font-normal">Elegance</span>
+              {t.heroLine1} <br />
+              <span className="italic font-normal">{t.heroLine2}</span>
             </h1>
             <p className="text-base md:text-lg text-white/85 max-w-xl mx-auto font-light leading-relaxed">
-              एक अनूठे माहौल में पाककला का जादू अनुभव करें।
+              {t.heroSub}
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Menu Categories */}
-      <section className="py-12 bg-background">
-        <div className="container mx-auto px-4 max-w-2xl">
+      {/* Categories with texture */}
+      <section
+        className="py-12 relative"
+        style={{
+          backgroundImage: `url(${import.meta.env.BASE_URL}images/texture-bg.jpg)`,
+          backgroundSize: "600px auto",
+          backgroundRepeat: "repeat",
+        }}
+      >
+        {/* Soft overlay so texture doesn't overpower */}
+        <div className="absolute inset-0 bg-background/70" />
+
+        <div className="relative z-10 container mx-auto px-4 max-w-2xl">
           <div className="text-center mb-8">
             <h2 className="font-display text-3xl font-bold text-foreground mb-2">
-              What Would You Like?
+              {t.whatWouldYouLike}
             </h2>
             <div className="h-1 w-14 bg-accent mx-auto rounded-full" />
           </div>
@@ -122,23 +134,20 @@ export default function Home() {
                 transition={{ delay: index * 0.04, duration: 0.35 }}
               >
                 <Link href={`/category/${toSlug(category)}`}>
-                  <div
-                    className={`flex items-center gap-4 p-4 rounded-2xl border bg-gradient-to-r ${
-                      PALETTE[index % PALETTE.length]
-                    } cursor-pointer hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.99]`}
-                  >
-                    <div className="w-12 h-12 bg-white/70 rounded-xl flex items-center justify-center text-2xl shadow-sm shrink-0">
+                  <div className="flex items-center gap-4 p-4 rounded-2xl border border-white/60 bg-white/75 backdrop-blur-sm cursor-pointer hover:bg-white/90 hover:shadow-md hover:border-primary/30 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.99]">
+                    <div className="w-12 h-12 bg-primary/10 border border-primary/20 rounded-xl flex items-center justify-center text-2xl shrink-0">
                       {CATEGORY_EMOJI[category] ?? "🍽️"}
                     </div>
                     <div className="flex-1 min-w-0">
                       <h3 className="font-display text-lg font-bold text-foreground leading-tight">
-                        {category}
+                        {categoryName(category)}
                       </h3>
                       <p className="text-muted-foreground text-sm mt-0.5 truncate">
-                        {CATEGORY_DESCRIPTION[category]}
+                        {categoryDesc(category)}
                       </p>
                       <span className="text-xs font-medium text-muted-foreground/60 mt-0.5 block">
-                        {getItemCount(category)} items
+                        {getItemCount(category)}{" "}
+                        {lang === "hi" ? "आइटम" : "items"}
                       </span>
                     </div>
                     <ChevronRight
@@ -163,11 +172,10 @@ export default function Home() {
             transition={{ duration: 0.8 }}
           >
             <blockquote className="font-display text-xl md:text-3xl italic leading-relaxed max-w-2xl mx-auto">
-              "खाना बनाना एक कला है, लेकिन खाना खाना एक अनुभव। हम हर पल को
-              यादगार बनाने का प्रयास करते हैं।"
+              {t.chefQuote}
             </blockquote>
             <p className="mt-5 tracking-widest uppercase text-accent font-semibold text-sm">
-              — Chef Mohan Lal
+              {t.chefName}
             </p>
           </motion.div>
         </div>

@@ -1,43 +1,54 @@
 import { useParams, useLocation } from "wouter";
 import { motion } from "framer-motion";
-import { Check, Plus, Minus, ArrowLeft, ShoppingBag, Flame, Snowflake } from "lucide-react";
+import {
+  Check,
+  Plus,
+  Minus,
+  ArrowLeft,
+  ShoppingBag,
+  Flame,
+  Snowflake,
+} from "lucide-react";
 import { MENU_ITEMS, MENU_CATEGORIES, toSlug, MenuItem } from "@/data/menu";
 import { useCart } from "@/context/CartContext";
+import { useLang } from "@/context/LanguageContext";
+import { UI, CATEGORY_NAME_HI, MENU_ITEM_NAME_HI } from "@/data/translations";
 import { formatCurrency, cn } from "@/lib/utils";
 
 const CATEGORY_EMOJI: Record<string, string> = {
-  "Beverages": "☕",
+  Beverages: "☕",
   "Maggi Special": "🍜",
   "Italian Cafe": "🫖",
   "Tandoori Tikka": "🔥",
   "South Indian": "🥥",
   "Desi Snack": "🥘",
-  "Mocktails": "🍹",
+  Mocktails: "🍹",
   "Sandwich & Burgers": "🍔",
-  "Pizzeria": "🍕",
-  "Pasta": "🍝",
-  "Shakes": "🥤",
-  "Desserts": "🍫",
-  "Soup": "🥣",
-  "Chinese": "🥢",
+  Pizzeria: "🍕",
+  Pasta: "🍝",
+  Shakes: "🥤",
+  Desserts: "🍫",
+  Soup: "🥣",
+  Chinese: "🥢",
   "Mini Meal": "🍱",
   "Salad & Papad": "🥗",
-  "Raita": "🥛",
+  Raita: "🥛",
   "Dal Main Course": "🍲",
   "Special Paneer": "🧀",
   "Indian Special": "🍛",
   "Rajasthani Special": "👑",
   "Golden Rice": "🍚",
-  "Tandoor": "🫓",
+  Tandoor: "🫓",
   "Ice Cream": "🍦",
   "Special Combos": "🎯",
 };
 
-const SUBCATEGORY_ICON: Record<string, React.ReactNode> = {
-  "Hot": <Flame size={14} className="text-orange-500" />,
-  "Cold": <Snowflake size={14} className="text-blue-500" />,
-  "Chocolate": <span className="text-sm">🍫</span>,
-};
+function SubcategoryIcon({ name }: { name: string }) {
+  if (name === "Hot") return <Flame size={13} className="text-orange-500" />;
+  if (name === "Cold") return <Snowflake size={13} className="text-blue-500" />;
+  if (name === "Chocolate") return <span className="text-sm">🍫</span>;
+  return null;
+}
 
 function groupBySubcategory(items: MenuItem[]): [string, MenuItem[]][] {
   const order: string[] = [];
@@ -56,6 +67,8 @@ function groupBySubcategory(items: MenuItem[]): [string, MenuItem[]][] {
 export default function CategoryPage() {
   const { name } = useParams<{ name: string }>();
   const [, setLocation] = useLocation();
+  const { lang } = useLang();
+  const t = UI[lang];
   const {
     addToCart,
     updateQuantity,
@@ -68,42 +81,51 @@ export default function CategoryPage() {
   const category = MENU_CATEGORIES.find(
     (c) => toSlug(c) === name?.toLowerCase()
   );
-
   const categoryItems = MENU_ITEMS.filter((item) => item.category === category);
   const groups = groupBySubcategory(categoryItems);
-  const hasSubcategories = groups.length > 1 || groups[0]?.[0] !== "__none__";
+  const hasSubcategories =
+    groups.length > 1 || groups[0]?.[0] !== "__none__";
 
   const getCartItem = (id: string) => cartItems.find((i) => i.id === id);
 
   const toggleItem = (item: MenuItem) => {
     const existing = getCartItem(item.id);
-    if (existing) {
-      removeFromCart(item.id);
-    } else {
-      addToCart(item);
-    }
+    if (existing) removeFromCart(item.id);
+    else addToCart(item);
   };
 
   const handleDecrease = (item: MenuItem) => {
     const existing = getCartItem(item.id);
     if (!existing) return;
-    if (existing.quantity <= 1) {
-      removeFromCart(item.id);
-    } else {
-      updateQuantity(item.id, -1);
-    }
+    if (existing.quantity <= 1) removeFromCart(item.id);
+    else updateQuantity(item.id, -1);
   };
+
+  const itemName = (item: MenuItem) =>
+    lang === "hi" ? (MENU_ITEM_NAME_HI[item.id] ?? item.name) : item.name;
+
+  const subcategoryLabel = (key: string) => {
+    if (lang === "hi") {
+      if (key === "Hot") return t.hot;
+      if (key === "Cold") return t.cold;
+      if (key === "Chocolate") return t.chocolate;
+    }
+    return key;
+  };
+
+  const displayCategoryName =
+    lang === "hi" ? (CATEGORY_NAME_HI[category ?? ""] ?? category) : category;
 
   if (!category) {
     return (
       <div className="pt-32 min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <p className="text-2xl font-display mb-4">Category not found</p>
+          <p className="text-2xl font-display mb-4">{t.categoryNotFound}</p>
           <button
             onClick={() => setLocation("/")}
             className="text-primary underline"
           >
-            Go Home
+            {t.goHome}
           </button>
         </div>
       </div>
@@ -111,37 +133,47 @@ export default function CategoryPage() {
   }
 
   return (
-    <div className="pt-24 pb-40 min-h-screen bg-background">
-      <div className="container mx-auto px-4 max-w-2xl">
+    <div
+      className="pt-24 pb-40 min-h-screen relative"
+      style={{
+        backgroundImage: `url(${import.meta.env.BASE_URL}images/texture-bg.jpg)`,
+        backgroundSize: "600px auto",
+        backgroundRepeat: "repeat",
+      }}
+    >
+      {/* Texture overlay */}
+      <div className="absolute inset-0 bg-background/72 pointer-events-none" />
+
+      <div className="relative z-10 container mx-auto px-4 max-w-2xl">
         {/* Header */}
         <div className="flex items-center gap-3 mb-8">
           <button
             onClick={() => setLocation("/")}
-            className="p-2 rounded-full hover:bg-muted transition-colors text-muted-foreground shrink-0"
+            className="p-2 rounded-full hover:bg-white/60 backdrop-blur-sm transition-colors text-muted-foreground shrink-0"
           >
             <ArrowLeft size={20} />
           </button>
           <div>
             <p className="text-muted-foreground text-xs uppercase tracking-widest">
-              Our Menu
+              {t.ourMenu}
             </p>
             <h1 className="font-display text-2xl md:text-3xl font-bold text-foreground flex items-center gap-2">
               <span>{CATEGORY_EMOJI[category] ?? "🍽️"}</span>
-              {category}
+              {displayCategoryName}
             </h1>
           </div>
         </div>
 
-        {/* Items — grouped by subcategory if applicable */}
+        {/* Items grouped by subcategory */}
         {groups.map(([subcat, items]) => (
           <div key={subcat} className="mb-6">
             {hasSubcategories && subcat !== "__none__" && (
               <div className="flex items-center gap-2 mb-3 px-1">
-                {SUBCATEGORY_ICON[subcat] ?? null}
+                <SubcategoryIcon name={subcat} />
                 <span className="text-sm font-bold uppercase tracking-widest text-muted-foreground">
-                  {subcat}
+                  {subcategoryLabel(subcat)}
                 </span>
-                <div className="flex-1 h-px bg-border" />
+                <div className="flex-1 h-px bg-border/60" />
               </div>
             )}
 
@@ -154,17 +186,17 @@ export default function CategoryPage() {
                 return (
                   <motion.div
                     key={item.id}
-                    initial={{ opacity: 0, y: 12 }}
+                    initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.04, duration: 0.28 }}
                     className={cn(
-                      "flex items-start gap-3 p-4 rounded-2xl border transition-all duration-200",
+                      "flex items-start gap-3 p-4 rounded-2xl border backdrop-blur-sm transition-all duration-200",
                       isSelected
-                        ? "border-primary bg-primary/5 shadow-sm"
-                        : "border-border bg-card"
+                        ? "border-primary/50 bg-white/85 shadow-sm"
+                        : "border-white/60 bg-white/70 hover:bg-white/85"
                     )}
                   >
-                    {/* Tick button */}
+                    {/* Tick */}
                     <button
                       onClick={() => toggleItem(item)}
                       className={cn(
@@ -181,21 +213,20 @@ export default function CategoryPage() {
                     <div className="flex-1 min-w-0">
                       <div className="flex justify-between items-start gap-2">
                         <h3 className="font-semibold text-foreground text-sm md:text-base leading-snug">
-                          {item.name}
+                          {itemName(item)}
                         </h3>
                         <span className="font-bold text-primary text-sm md:text-base shrink-0">
                           {formatCurrency(item.price)}
                         </span>
                       </div>
 
-                      {/* Quantity controls */}
                       {isSelected && (
                         <motion.div
                           initial={{ opacity: 0, scale: 0.9 }}
                           animate={{ opacity: 1, scale: 1 }}
                           className="flex items-center gap-3 mt-2.5"
                         >
-                          <div className="flex items-center bg-background border border-border rounded-full overflow-hidden shadow-sm">
+                          <div className="flex items-center bg-background/80 border border-border rounded-full overflow-hidden shadow-sm">
                             <button
                               onClick={() => handleDecrease(item)}
                               className="w-8 h-8 flex items-center justify-center hover:bg-muted transition-colors"
@@ -243,7 +274,8 @@ export default function CategoryPage() {
                   {formatCurrency(subtotal)}
                 </p>
                 <p className="text-primary-foreground/75 text-xs mt-0.5">
-                  {totalItems} item{totalItems !== 1 ? "s" : ""}
+                  {totalItems} {totalItems === 1 ? t.item : t.items}{" "}
+                  {t.selected}
                 </p>
               </div>
             </div>
@@ -251,7 +283,7 @@ export default function CategoryPage() {
               onClick={() => setLocation("/checkout")}
               className="bg-white text-primary font-bold px-5 py-2 rounded-xl hover:bg-white/90 transition-colors text-sm flex items-center gap-1.5"
             >
-              Continue <span>→</span>
+              {t.continue} →
             </button>
           </div>
         </motion.div>
