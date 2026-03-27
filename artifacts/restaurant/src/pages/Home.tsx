@@ -1,42 +1,83 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
-import { MENU_ITEMS, MENU_CATEGORIES } from "@/data/menu";
+import { MENU_ITEMS, MENU_CATEGORIES, toSlug } from "@/data/menu";
 
-const CATEGORY_EMOJIS: Record<string, string> = {
-  Starters: "🥗",
-  Pizza: "🍕",
-  Thali: "🍱",
-  Desserts: "🍰",
-  Drinks: "🥤",
+const CATEGORY_EMOJI: Record<string, string> = {
+  "Beverages": "☕",
+  "Maggi Special": "🍜",
+  "Italian Cafe": "🫖",
+  "Tandoori Tikka": "🔥",
+  "South Indian": "🥥",
+  "Desi Snack": "🥘",
+  "Mocktails": "🍹",
+  "Sandwich & Burgers": "🍔",
+  "Pizzeria": "🍕",
+  "Pasta": "🍝",
+  "Shakes": "🥤",
+  "Desserts": "🍫",
+  "Soup": "🥣",
+  "Chinese": "🥢",
+  "Mini Meal": "🍱",
+  "Salad & Papad": "🥗",
+  "Raita": "🥛",
+  "Dal Main Course": "🍲",
+  "Special Paneer": "🧀",
+  "Indian Special": "🍛",
+  "Rajasthani Special": "👑",
+  "Golden Rice": "🍚",
+  "Tandoor": "🫓",
+  "Ice Cream": "🍦",
+  "Special Combos": "🎯",
 };
 
-const CATEGORY_DESCRIPTIONS: Record<string, string> = {
-  Starters: "Light bites & appetizers to begin your meal",
-  Pizza: "Stone-baked pizzas with classic & signature toppings",
-  Thali: "Wholesome Indian platters — a complete meal",
-  Desserts: "Sweet endings to complete your experience",
-  Drinks: "Fresh juices, lassi, shakes & more",
+const CATEGORY_DESCRIPTION: Record<string, string> = {
+  "Beverages": "Hot & cold drinks to refresh you",
+  "Maggi Special": "Our signature butter maggi",
+  "Italian Cafe": "Hot coffee, cold brews & chocolate specials",
+  "Tandoori Tikka": "Clay-oven grilled tikka platters",
+  "South Indian": "Idli, vada & masala specials",
+  "Desi Snack": "Crispy snacks & Indian street bites",
+  "Mocktails": "Chilled mocktails, all at ₹99",
+  "Sandwich & Burgers": "Grilled sandwiches & loaded burgers",
+  "Pizzeria": "Stone-baked pizzas with classic toppings",
+  "Pasta": "Red, white & pink sauce pastas",
+  "Shakes": "Thick fruit & flavour shakes, all at ₹138",
+  "Desserts": "Sweet endings to your meal",
+  "Soup": "Warm soups, all at ₹99",
+  "Chinese": "Noodles, fried dishes & spicy Indo-Chinese",
+  "Mini Meal": "Complete mini meals at ₹138",
+  "Salad & Papad": "Fresh salads, crunchy papads",
+  "Raita": "Yogurt-based sides & plain dahi",
+  "Dal Main Course": "Dal fry, tadka & dhaba-style dals",
+  "Special Paneer": "Rich paneer gravies & specialties",
+  "Indian Special": "Koftas, mushroom, soya & more",
+  "Rajasthani Special": "Authentic flavours from Rajasthan",
+  "Golden Rice": "Pulao, biryani & flavoured rice",
+  "Tandoor": "Rotis, naans & tandoor breads",
+  "Ice Cream": "Scoops & sundae flavours",
+  "Special Combos": "Value combo platters for sharing",
 };
 
-const CATEGORY_COLORS: Record<string, string> = {
-  Starters: "from-green-50 to-emerald-100 border-green-200",
-  Pizza: "from-orange-50 to-red-100 border-orange-200",
-  Thali: "from-yellow-50 to-amber-100 border-yellow-200",
-  Desserts: "from-pink-50 to-rose-100 border-pink-200",
-  Drinks: "from-blue-50 to-sky-100 border-blue-200",
-};
+const PALETTE = [
+  "from-orange-50 to-amber-100 border-orange-200",
+  "from-blue-50 to-sky-100 border-blue-200",
+  "from-rose-50 to-pink-100 border-rose-200",
+  "from-green-50 to-emerald-100 border-green-200",
+  "from-purple-50 to-violet-100 border-purple-200",
+  "from-yellow-50 to-yellow-100 border-yellow-200",
+  "from-teal-50 to-cyan-100 border-teal-200",
+  "from-red-50 to-rose-100 border-red-200",
+];
 
 export default function Home() {
   const getItemCount = (category: string) =>
-    MENU_ITEMS.filter(
-      (i) => i.category === category && !i.id.startsWith("feat-")
-    ).length;
+    MENU_ITEMS.filter((i) => i.category === category).length;
 
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
-      <section className="relative h-[70vh] min-h-[480px] flex items-center justify-center overflow-hidden">
+      <section className="relative h-[60vh] min-h-[400px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
             src={`${import.meta.env.BASE_URL}images/hero-dining.png`}
@@ -45,70 +86,63 @@ export default function Home() {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-background" />
         </div>
-
         <div className="relative z-10 text-center px-4 max-w-3xl mx-auto mt-16">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: "easeOut" }}
           >
-            <h1 className="font-display text-5xl md:text-7xl text-white font-bold mb-5 drop-shadow-lg leading-tight">
+            <h1 className="font-display text-5xl md:text-7xl text-white font-bold mb-4 drop-shadow-lg leading-tight">
               A Taste of <br />
-              <span className="italic font-normal text-primary-foreground">
-                Elegance
-              </span>
+              <span className="italic font-normal">Elegance</span>
             </h1>
-            <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto font-light leading-relaxed">
-              एक अनूठे माहौल में पाककला का जादू अनुभव करें। जहाँ परंपरा और
-              आधुनिकता का खूबसूरत मिलन होता है।
+            <p className="text-base md:text-lg text-white/85 max-w-xl mx-auto font-light leading-relaxed">
+              एक अनूठे माहौल में पाककला का जादू अनुभव करें।
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Categories Section */}
-      <section className="py-16 bg-background">
-        <div className="container mx-auto px-4 max-w-3xl">
-          <div className="text-center mb-10">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
+      {/* Menu Categories */}
+      <section className="py-12 bg-background">
+        <div className="container mx-auto px-4 max-w-2xl">
+          <div className="text-center mb-8">
+            <h2 className="font-display text-3xl font-bold text-foreground mb-2">
               What Would You Like?
             </h2>
-            <div className="h-1 w-16 bg-accent mx-auto rounded-full" />
+            <div className="h-1 w-14 bg-accent mx-auto rounded-full" />
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3">
             {MENU_CATEGORIES.map((category, index) => (
               <motion.div
                 key={category}
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 0, x: -16 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: index * 0.08, duration: 0.4 }}
+                transition={{ delay: index * 0.04, duration: 0.35 }}
               >
-                <Link href={`/category/${category.toLowerCase()}`}>
+                <Link href={`/category/${toSlug(category)}`}>
                   <div
-                    className={`flex items-center gap-5 p-5 rounded-2xl border bg-gradient-to-r ${CATEGORY_COLORS[category]} cursor-pointer hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.99]`}
+                    className={`flex items-center gap-4 p-4 rounded-2xl border bg-gradient-to-r ${
+                      PALETTE[index % PALETTE.length]
+                    } cursor-pointer hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.99]`}
                   >
-                    {/* Emoji */}
-                    <div className="w-14 h-14 bg-white/70 rounded-xl flex items-center justify-center text-3xl shadow-sm shrink-0">
-                      {CATEGORY_EMOJIS[category]}
+                    <div className="w-12 h-12 bg-white/70 rounded-xl flex items-center justify-center text-2xl shadow-sm shrink-0">
+                      {CATEGORY_EMOJI[category] ?? "🍽️"}
                     </div>
-
-                    {/* Info */}
-                    <div className="flex-1">
-                      <h3 className="font-display text-xl font-bold text-foreground">
+                    <div className="flex-1 min-w-0">
+                      <h3 className="font-display text-lg font-bold text-foreground leading-tight">
                         {category}
                       </h3>
-                      <p className="text-muted-foreground text-sm mt-0.5">
-                        {CATEGORY_DESCRIPTIONS[category]}
+                      <p className="text-muted-foreground text-sm mt-0.5 truncate">
+                        {CATEGORY_DESCRIPTION[category]}
                       </p>
-                      <span className="text-xs font-semibold text-muted-foreground/70 mt-1 block">
+                      <span className="text-xs font-medium text-muted-foreground/60 mt-0.5 block">
                         {getItemCount(category)} items
                       </span>
                     </div>
-
-                    {/* Arrow */}
                     <ChevronRight
-                      size={22}
+                      size={20}
                       className="text-muted-foreground shrink-0"
                     />
                   </div>
@@ -119,43 +153,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Ambiance Quote */}
-      <section className="py-20 bg-primary text-primary-foreground relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <img
-            src={`${import.meta.env.BASE_URL}images/pattern-bg.png`}
-            className="w-full h-full object-cover"
-            alt=""
-          />
-        </div>
-        <div className="container mx-auto px-4 relative z-10 text-center">
+      {/* Chef Quote */}
+      <section className="py-16 bg-primary text-primary-foreground">
+        <div className="container mx-auto px-4 text-center">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 1 }}
+            transition={{ duration: 0.8 }}
           >
-            <div className="w-14 h-14 mx-auto mb-6 rounded-full border-2 border-accent/50 flex items-center justify-center bg-white/10 backdrop-blur-sm shadow-lg">
-              <span
-                style={{
-                  fontFamily: "Georgia, 'Times New Roman', serif",
-                  fontStyle: "italic",
-                  fontWeight: 700,
-                  fontSize: "1.2rem",
-                  letterSpacing: "-0.03em",
-                  color: "hsl(var(--accent))",
-                  lineHeight: 1,
-                }}
-              >
-                MB
-              </span>
-            </div>
-            <blockquote className="font-display text-2xl md:text-4xl italic leading-relaxed max-w-3xl mx-auto">
+            <blockquote className="font-display text-xl md:text-3xl italic leading-relaxed max-w-2xl mx-auto">
               "खाना बनाना एक कला है, लेकिन खाना खाना एक अनुभव। हम हर पल को
               यादगार बनाने का प्रयास करते हैं।"
             </blockquote>
-            <p className="mt-6 tracking-widest uppercase text-accent font-semibold text-sm">
-              Chef Mohan Lal
+            <p className="mt-5 tracking-widest uppercase text-accent font-semibold text-sm">
+              — Chef Mohan Lal
             </p>
           </motion.div>
         </div>

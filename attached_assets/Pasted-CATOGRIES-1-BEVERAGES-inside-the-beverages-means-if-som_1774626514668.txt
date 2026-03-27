@@ -1,0 +1,251 @@
+CATOGRIES – 
+1. BEVERAGES
+inside the beverages means if someone cli9cks it then a dedicated page for it where should be a heading HOT and under hot there will be our related items like I am giving 
+HOT - 
+Masala Tea cup 40₹
+Hot Milk cup 40₹
+Lemon tea / black tea 50₹
+Bourn vita milk 78₹ 
+Hot chocolate milk 128₹
+
+COLD -
+Milk rose 50₹
+Mineral water 20₹
+Soda bottle 20₹ 
+Masala chaach 30₹
+Fresh lemon water (sweet/salt) 35₹
+Fresh Lemon Soda (sweet/salt) 42₹
+Lassi lemon soda (sweet/salt) 58₹
+Rose lassi 68₹
+Kesar elaichi lassi 78₹
+Lemon ice tea 108₹
+
+2. MAGGI (SPECIAL) 
+Plain butter maggi 77₹
+Cheese butter maggi 88₹
+
+3. ITALIAN CAFE 
+HOT -
+Cappucino 95₹
+Mocha 110₹
+Cafe latte 110₹
+Black coffee 90₹
+Hazelnut cappuccino 120₹
+Irish latte 120₹
+
+COLD - 
+Cafe Frappe 138₹
+Cafe Mocha 148₹
+Iced Cafe 148₹
+Cold coffe with ice cream 168₹
+Irish Cafe (flavoured) 168₹
+Hazelnut cafe (flavoured) 168₹
+
+CHOCOLATE -
+Oreo Shake 148₹
+Kit Kats shake 148₹
+5 star shake 148₹
+Dairy milk shake 148₹
+Choco brownie shake 148₹
+
+
+4. TANDOORI TIKKA -
+Paneer tikka 198₹
+Soya chaap tikka 178₹
+
+5. SOUTH INDIAN -
+Idli Sambhar (3 pcs) 138₹
+Vada Sambhar (4 pcs) 148₹
+Masala Idli (3 pcs) 128₹
+
+6. DESI SNACK -
+French Fries 118₹
+Perry Perry fries 138₹
+Aloo pyaz/mix veg pakoda 118₹
+Paneer pakoda 148₹
+Chilli chana chaat 138₹
+Hara bhara kabaab 158₹
+
+7. MOCKTAILS @99 -
+Virgin mojito 99₹
+Blue lagoon 99₹
+Masala cold drink 99₹
+Green mint mojito 99₹
+Watermelon mojito 99₹
+Spiced jamun 99₹
+
+8. SANDWICH & BURGERS
+Veg. Burger 68₹
+Veg. Cheese burger 88₹
+Double cheese burger 102₹
+Veg. Sandwich 68₹
+Veg. Cheese sandwich 88₹
+Veg. Cheese grilled sandwich 102₹
+Veg. Club sandwich 122₹
+Cheese garlic bread 102₹
+Butter toast  60₹
+Bread butter 40₹
+
+9. PIZZERIA -
+Cheese pizza 182₹
+Veg. Cheese pizza 193₹
+OTC Pizza 202₹
+Corn feast pizza 202₹
+Margherita pizza 202₹
+Paneer pizza 222₹
+Peri peri pizza 222₹
+Mushroom paneer pizza 242₹
+Five toping pizza 252₹
+
+10. PASTA -
+Red sauce pasta 148₹
+Pink corn pasta 168₹
+White sauce pasta 168₹
+
+11. SHAKE @138₹
+Pineapple 138₹
+Strawberry 138₹
+Butter Scotch 138₹
+Vanilla 138₹
+Kesar Badam 138₹
+Black Currant 138₹
+Chocolate 138₹
+Banana 138₹
+Rose 138₹
+Kesar Elaichi 138₹
+
+12. DESSERT SWEET - 
+Hot Chocolate Brownie (with ice cream) 148₹
+
+13. SOUP @99
+Cream of tomato 99₹
+Veg. Hot n sour 99₹
+
+14. CHINESE - 
+Veg. Halka noodle 128₹
+Veg. Chowmein 128₹
+Schezwan noodle 138₹
+Chilly garlic noodle 138₹
+Veg. Manchuriyan (Dry/Gravy) 148₹
+Chilli garlic potato 148₹
+Crispy corn potato 148₹
+Veg. Spring roll 158₹
+Honey chilli potato 158₹
+Chilli soya chaap (Dry/Gravy) 158₹
+Paneer 65 198₹
+Chilli paneer ( Dry/Gravy) 198₹
+
+15. MINI MEAL  @138₹
+Pudi + chana masaala + boondi raayta 138₹
+Chola bhatura + boondi raayta 138₹
+Paraantha + chana masaala + boondi raayta 138₹
+ Paraanthe - (Aaloo/pyaaz/gobhi/mooli/mix veg/paneer) 138₹
+Veg momos steam/fried (10 pcs) 138₹
+
+16. SALAD & PAPAD
+Onion Salad 40₹
+Green Salad 55₹
+Green Chilly Fry 40₹
+Kuchumber Salad 60₹
+Roasted Papad 25₹
+Roasted masala papad 35₹
+Fry masala papad 45₹
+
+17. RAITA -
+Plain Dahi 59₹
+Bundi Raita/ VEG. Raita 79₹
+Pineapple Raita / Fruit Raita 98₹
+
+18. DAAL MAIN COURSE  - 
+Dal Fry 118₹
+Dal Tadka 128₹
+Dal Handi 138₹
+Dal Makhni 158₹
+Dal Dhaba Style (Mustard Oil) 168₹
+
+19. SPECIAL PANEER -
+Palak Paneer 218₹
+Mutter Paneer 238₹
+Paneer Buteer Masala 258₹
+Shahi Paneer 258₹
+Kadhai Paneer 258₹
+Paneer Lababdar 278₹
+Paneer Tikka Masala 288₹
+Paneer Bhurji 298₹
+Paneer Mughali 318₹
+Rajasthani Special Paneer 328₹
+
+20. INDIAN SPECIAL - 
+Dum Aloo Punjabi 198₹
+Soya Chaap Masala 198₹
+Corn Palak 228₹
+Vegetable Kofta 198₹
+Mix Vegetable 198₹
+Malai Kofta 218₹
+Malai Kofta White 248₹
+Mushroom Masala 218₹
+Mushroom Mutter 228₹
+Kaju Curry 308₹
+Cheese Butter Masala 328₹
+
+21. RAJASTHANI SPECIAL - 
+Dahi Fry 118₹
+Sev Tamater 138₹
+Sev Doodh Malai 158₹
+Jeera Aaloo 158₹
+Aloo Gobhi. 168₹
+Chana Masala 178₹
+Besan Gatta Masala 178₹
+Rajasthani Aloo Pyaj 188₹
+Veg. Jaipuri 198₹
+Gobhi Adraki ( Seasonal) 158₹
+Methi Malai Mutter 218₹
+Malai Pyaaj 228₹
+
+22. GOLDEN RICE - 
+Plain Rice 98₹
+Jeera Rice 108₹
+Veg. Pulao/Peas Pulao 128₹
+Paneer Pulao 148₹
+Kashmiri Pulao 148₹
+Veg. Biryani 168₹
+Butter Khichdi 158₹
+Veg. Fried Rice 168₹
+Schezwan Fried Rice 178₹
+Veg. Hyderabadi Biryani 188₹
+Mashroom Fried Rice 198₹
+
+23. TANDOOR - 
+Tandoori Roti Plain 18₹
+Tandoori Roti Desi Ghee 24₹
+Tawa Roti Plain 18₹
+Tawa Roti Desi Ghee 24₹
+Jungali Roti 68₹
+Laccha paraatha 68₹
+Tawa Paratha 68₹
+Missi Roti 55₹
+Plain Naan 55₹
+Butter Naan 78₹
+Garlic Naan 98₹
+24. Cheese Garlic Naan 118₹
+Stuff Paratha/Naan 88₹
+Paneer Stuff Paratha/Naan 98₹
+Amul Butter Tikiya (20 g) 20₹
+
+CHINESE PLATTER - 
+Manchuriyan + Fried Rice + Chilli Paneer Chowmein + Fries 199₹
+
+Paneer B. Masala + Dal Fry + Jeera Rice + Tawa Roti 4 + Salad + Chaach 199₹
+
+Paneer B. Masala + Mix Veg + Dal Tadka + P. Pulao + 1- Lacha 1-B.Naan + Raita + Papad + Chaach 249₹
+
+25. ICE CREAM -
+Vanilla/Strawberry 40₹
+Butter Scotch/Chocolate 60₹
+Mango/Pineapple 60₹
+American Nuts/Kaju Kishmish 60₹
+Kesar Pista/Rajbhog 60₹
+Tutti Fruti / Black Currant 60₹
+This is the whole menu catogie wise the numbered ones are catogrie and the below ones are related food arrange all of it and all the food rates are also given so do that too
+
+
