@@ -9,7 +9,7 @@ import { CartDrawer } from "@/components/cart/CartDrawer";
 
 // Pages
 import Home from "@/pages/Home";
-import Menu from "@/pages/Menu";
+import CategoryPage from "@/pages/CategoryPage";
 import Checkout from "@/pages/Checkout";
 import NotFound from "@/pages/not-found";
 
@@ -26,7 +26,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
-      <Route path="/menu" component={Menu} />
+      <Route path="/category/:name" component={CategoryPage} />
       <Route path="/checkout" component={Checkout} />
       <Route component={NotFound} />
     </Switch>
