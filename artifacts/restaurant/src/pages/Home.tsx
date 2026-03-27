@@ -94,9 +94,17 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: "easeOut" }}
           >
-            <h1 className="font-display text-5xl md:text-7xl text-white font-bold mb-4 drop-shadow-lg leading-tight">
+            <h1
+              className="font-display text-5xl md:text-7xl text-white font-bold mb-4 drop-shadow-lg leading-tight"
+              style={lang === "hi" ? { fontFamily: "'Yatra One', serif", fontWeight: 400 } : {}}
+            >
               {t.heroLine1} <br />
-              <span className="italic font-normal">{t.heroLine2}</span>
+              <span
+                className={lang === "hi" ? "" : "italic font-normal"}
+                style={lang === "hi" ? { fontFamily: "'Yatra One', serif", fontWeight: 400 } : {}}
+              >
+                {t.heroLine2}
+              </span>
             </h1>
             <p className="text-base md:text-lg text-white/85 max-w-xl mx-auto font-light leading-relaxed">
               {t.heroSub}

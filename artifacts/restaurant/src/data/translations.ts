@@ -2,7 +2,7 @@ export const UI = {
   en: {
     heroLine1: "A Taste of",
     heroLine2: "Elegance",
-    heroSub: "एक अनूठे माहौल में पाककला का जादू अनुभव करें।",
+    heroSub: "Experience the magic of culinary art in a unique ambiance.",
     whatWouldYouLike: "What Would You Like?",
     ourMenu: "Our Menu",
     items: "items",
@@ -13,7 +13,7 @@ export const UI = {
     categoryNotFound: "Category not found",
     goHome: "Go Home",
     chefQuote:
-      '"खाना बनाना एक कला है, लेकिन खाना खाना एक अनुभव। हम हर पल को यादगार बनाने का प्रयास करते हैं।"',
+      '"Cooking is an art, but eating is an experience. We strive to make every moment truly memorable."',
     chefName: "— Chef Mohan Lal",
     hot: "Hot",
     cold: "Cold",
@@ -42,7 +42,7 @@ export const UI = {
 } as const;
 
 export const CATEGORY_NAME_HI: Record<string, string> = {
-  Beverages: "पेय पदार्थ",
+  Beverages: "ड्रिंक्स",
   "Maggi Special": "मैगी स्पेशल",
   "Italian Cafe": "इटैलियन कैफे",
   "Tandoori Tikka": "तंदूरी टिक्का",
