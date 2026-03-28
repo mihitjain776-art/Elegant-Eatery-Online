@@ -87,17 +87,27 @@ export default function Home() {
         backgroundAttachment: "fixed",
       }}
     >
-      {/* Hero — photo dissolves into texture below */}
-      <section className="relative h-[65vh] min-h-[420px] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
+      {/* Hero — photo dissolves into texture below via CSS mask */}
+      <section className="relative h-[68vh] min-h-[440px] flex items-center justify-center">
+        {/* CSS mask makes the photo+overlay physically fade to transparent,
+            so the parent's Rajasthani texture bleeds through seamlessly */}
+        <div
+          className="absolute inset-0 z-0"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to bottom, black 35%, rgba(0,0,0,0.6) 65%, transparent 90%)",
+            maskImage:
+              "linear-gradient(to bottom, black 35%, rgba(0,0,0,0.6) 65%, transparent 90%)",
+          }}
+        >
           <img
             src={`${import.meta.env.BASE_URL}images/hero-dining.png`}
             alt="Elegant dining room"
             className="w-full h-full object-cover"
           />
-          {/* Fades the photo transparent at the bottom — texture shows through */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/55 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black/20" />
         </div>
+
         <div className="relative z-10 text-center px-4 max-w-3xl mx-auto mt-16">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -105,7 +115,7 @@ export default function Home() {
             transition={{ duration: 1, ease: "easeOut" }}
           >
             <h1
-              className="font-display text-5xl md:text-7xl text-white font-bold mb-5 drop-shadow-lg leading-tight"
+              className="font-display text-5xl md:text-7xl text-white font-bold mb-6 drop-shadow-lg leading-tight"
               style={lang === "hi" ? { fontFamily: "'Yatra One', serif", fontWeight: 400 } : {}}
             >
               {t.heroLine1} <br />
@@ -117,23 +127,33 @@ export default function Home() {
               </span>
             </h1>
 
-            {/* Tagline with ornamental border treatment */}
-            <div className="inline-flex flex-col items-center gap-1.5 max-w-lg mx-auto">
-              <div className="flex items-center gap-2 w-full">
-                <div className="flex-1 h-px bg-accent/70" />
-                <span className="text-accent text-xs">✦</span>
-                <div className="flex-1 h-px bg-accent/70" />
+            {/* Tagline — frosted pill so it stays readable against any background */}
+            <div className="inline-block">
+              {/* Top ornament line */}
+              <div className="flex items-center gap-3 mb-2">
+                <div className="flex-1 h-px bg-[#c9993a]/80" />
+                <span style={{ color: "#c9993a", fontSize: "10px" }}>◆</span>
+                <div className="flex-1 h-px bg-[#c9993a]/80" />
               </div>
               <p
-                className="text-sm md:text-base text-white/90 font-light leading-relaxed tracking-wide px-4"
-                style={{ textShadow: "0 1px 8px rgba(0,0,0,0.6)" }}
+                className="text-sm md:text-[15px] font-medium tracking-widest uppercase px-6 py-2 rounded-sm"
+                style={{
+                  color: "#f5e6c0",
+                  background: "rgba(30,12,4,0.62)",
+                  backdropFilter: "blur(6px)",
+                  WebkitBackdropFilter: "blur(6px)",
+                  border: "1px solid rgba(201,153,58,0.45)",
+                  textShadow: "0 1px 6px rgba(0,0,0,0.8)",
+                  letterSpacing: "0.12em",
+                }}
               >
                 {t.heroSub}
               </p>
-              <div className="flex items-center gap-2 w-full">
-                <div className="flex-1 h-px bg-accent/70" />
-                <span className="text-accent text-xs">✦</span>
-                <div className="flex-1 h-px bg-accent/70" />
+              {/* Bottom ornament line */}
+              <div className="flex items-center gap-3 mt-2">
+                <div className="flex-1 h-px bg-[#c9993a]/80" />
+                <span style={{ color: "#c9993a", fontSize: "10px" }}>◆</span>
+                <div className="flex-1 h-px bg-[#c9993a]/80" />
               </div>
             </div>
           </motion.div>
@@ -190,21 +210,49 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Chef Quote */}
-      <section className="py-16 bg-primary text-primary-foreground">
-        <div className="container mx-auto px-4 text-center">
+      {/* Chef Quote — Rajasthani texture with rich sepia overlay */}
+      <section className="py-16 relative overflow-hidden">
+        {/* Deep sepia-maroon wash over the same fixed texture */}
+        <div
+          className="absolute inset-0"
+          style={{ background: "rgba(45,14,6,0.82)" }}
+        />
+        {/* Subtle top/bottom texture-blend gradient so it flows into the sections */}
+        <div className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-transparent to-transparent" />
+
+        <div className="relative z-10 container mx-auto px-4 text-center">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <blockquote className="font-display text-xl md:text-3xl italic leading-relaxed max-w-2xl mx-auto">
+            {/* Top ornament */}
+            <div className="flex items-center gap-4 max-w-xs mx-auto mb-6">
+              <div className="flex-1 h-px bg-[#c9993a]/60" />
+              <span style={{ color: "#c9993a", fontSize: "14px" }}>❋</span>
+              <div className="flex-1 h-px bg-[#c9993a]/60" />
+            </div>
+
+            <blockquote
+              className="font-display text-xl md:text-3xl italic leading-relaxed max-w-2xl mx-auto"
+              style={{ color: "#f5e6c0" }}
+            >
               {t.chefQuote}
             </blockquote>
-            <p className="mt-5 tracking-widest uppercase text-accent font-semibold text-sm">
+            <p
+              className="mt-5 tracking-widest uppercase font-semibold text-sm"
+              style={{ color: "#c9993a" }}
+            >
               {t.chefName}
             </p>
+
+            {/* Bottom ornament */}
+            <div className="flex items-center gap-4 max-w-xs mx-auto mt-6">
+              <div className="flex-1 h-px bg-[#c9993a]/60" />
+              <span style={{ color: "#c9993a", fontSize: "14px" }}>❋</span>
+              <div className="flex-1 h-px bg-[#c9993a]/60" />
+            </div>
           </motion.div>
         </div>
       </section>
