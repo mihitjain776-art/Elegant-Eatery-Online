@@ -24,14 +24,14 @@ export type CreateOrderRequestPaymentMethod =
   (typeof CreateOrderRequestPaymentMethod)[keyof typeof CreateOrderRequestPaymentMethod];
 
 export const CreateOrderRequestPaymentMethod = {
-  credit_card: "credit_card",
-  debit_card: "debit_card",
   cash_on_delivery: "cash_on_delivery",
+  upi: "upi",
 } as const;
 
 export interface CreateOrderRequest {
   items: OrderItem[];
   customerName: string;
+  phone: string;
   address: string;
   paymentMethod: CreateOrderRequestPaymentMethod;
   total: number;
@@ -41,6 +41,7 @@ export interface Order {
   id: number;
   items: OrderItem[];
   customerName: string;
+  phone: string;
   address: string;
   paymentMethod: string;
   total: number;

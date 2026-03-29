@@ -11,6 +11,7 @@ export interface Order {
   id: number;
   items: OrderItem[];
   customerName: string;
+  phone: string;
   address: string;
   paymentMethod: string;
   total: number;

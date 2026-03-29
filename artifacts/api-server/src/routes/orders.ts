@@ -11,13 +11,14 @@ router.post("/orders", async (req, res) => {
     return;
   }
 
-  const { items, customerName, address, paymentMethod, total } = parsed.data;
+  const { items, customerName, phone, address, paymentMethod, total } = parsed.data;
 
   try {
     const [order] = await db
       .insert(ordersTable)
       .values({
         customerName,
+        phone,
         address,
         paymentMethod,
         items,
@@ -30,6 +31,7 @@ router.post("/orders", async (req, res) => {
       id: order.id,
       items: order.items,
       customerName: order.customerName,
+      phone: order.phone,
       address: order.address,
       paymentMethod: order.paymentMethod,
       total: Number(order.total),

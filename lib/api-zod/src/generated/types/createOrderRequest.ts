@@ -11,6 +11,7 @@ import type { OrderItem } from "./orderItem";
 export interface CreateOrderRequest {
   items: OrderItem[];
   customerName: string;
+  phone: string;
   address: string;
   paymentMethod: CreateOrderRequestPaymentMethod;
   total: number;

@@ -28,7 +28,8 @@ export const CreateOrderBody = zod.object({
     }),
   ),
   customerName: zod.string(),
+  phone: zod.string(),
   address: zod.string(),
-  paymentMethod: zod.enum(["credit_card", "debit_card", "cash_on_delivery"]),
+  paymentMethod: zod.enum(["cash_on_delivery", "upi"]),
   total: zod.number(),
 });

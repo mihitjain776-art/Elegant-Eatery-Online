@@ -90,16 +90,19 @@ components:
             $ref: "#/components/schemas/OrderItem"
         customerName:
           type: string
+        phone:
+          type: string
         address:
           type: string
         paymentMethod:
           type: string
-          enum: [credit_card, debit_card, cash_on_delivery]
+          enum: [cash_on_delivery, upi]
         total:
           type: number
       required:
         - items
         - customerName
+        - phone
         - address
         - paymentMethod
         - total
@@ -113,6 +116,8 @@ components:
           items:
             $ref: "#/components/schemas/OrderItem"
         customerName:
+          type: string
+        phone:
           type: string
         address:
           type: string
@@ -129,6 +134,7 @@ components:
         - id
         - items
         - customerName
+        - phone
         - address
         - paymentMethod
         - total
