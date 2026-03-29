@@ -165,7 +165,7 @@ export default function Home() {
         {/* Light wash so cards read clearly against texture */}
         <div className="absolute inset-0 bg-background/60" />
 
-        <div className="relative z-10 container mx-auto px-4 max-w-2xl">
+        <div className="relative z-10 container mx-auto px-4 max-w-4xl">
           <div className="text-center mb-8">
             <h2 className="font-display text-3xl font-bold text-foreground mb-2">
               {t.whatWouldYouLike}
@@ -173,7 +173,7 @@ export default function Home() {
             <div className="h-1 w-14 bg-accent mx-auto rounded-full" />
           </div>
 
-          <div className="space-y-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {MENU_CATEGORIES.map((category, index) => (
               <motion.div
                 key={category}
