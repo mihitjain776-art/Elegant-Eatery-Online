@@ -47,16 +47,6 @@ export function CartDrawer() {
               <ShoppingBag size={64} className="mb-4 stroke-1" />
               <p className="text-lg font-medium">Your cart is empty.</p>
               <p className="text-sm">Explore our menu to add exquisite dishes.</p>
-              <Button 
-                variant="outline" 
-                className="mt-4"
-                onClick={() => {
-                  setIsCartOpen(false);
-                  setLocation("/menu");
-                }}
-              >
-                Browse Menu
-              </Button>
             </div>
           ) : (
             items.map((item) => (

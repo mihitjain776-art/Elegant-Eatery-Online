@@ -72,7 +72,7 @@ export function Navbar() {
             alt="Mannat Dhaba"
             className={cn(
               "object-contain transition-all duration-300 drop-shadow-md",
-              isScrolled || location !== "/" ? "h-12 md:h-14" : "h-16 md:h-20"
+              isScrolled || location !== "/" ? "h-16 md:h-20" : "h-24 md:h-32"
             )}
           />
         </Link>
