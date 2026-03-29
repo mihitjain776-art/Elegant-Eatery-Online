@@ -52,9 +52,12 @@ export const MENU_ITEMS: MenuItem[] = [
   { id: "bev-c2", category: "Beverages", subcategory: "Cold", name: "Mineral Water", price: 20 },
   { id: "bev-c3", category: "Beverages", subcategory: "Cold", name: "Soda Bottle", price: 20 },
   { id: "bev-c4", category: "Beverages", subcategory: "Cold", name: "Masala Chaach", price: 30 },
-  { id: "bev-c5", category: "Beverages", subcategory: "Cold", name: "Fresh Lemon Water (Sweet/Salt)", price: 35 },
-  { id: "bev-c6", category: "Beverages", subcategory: "Cold", name: "Fresh Lemon Soda (Sweet/Salt)", price: 42 },
-  { id: "bev-c7", category: "Beverages", subcategory: "Cold", name: "Lassi Lemon Soda (Sweet/Salt)", price: 58 },
+  { id: "bev-c5s", category: "Beverages", subcategory: "Cold", name: "Fresh Lemon Water Sweet", price: 35 },
+  { id: "bev-c5n", category: "Beverages", subcategory: "Cold", name: "Fresh Lemon Water Salt", price: 35 },
+  { id: "bev-c6s", category: "Beverages", subcategory: "Cold", name: "Fresh Lemon Soda Sweet", price: 42 },
+  { id: "bev-c6n", category: "Beverages", subcategory: "Cold", name: "Fresh Lemon Soda Salt", price: 42 },
+  { id: "bev-c7s", category: "Beverages", subcategory: "Cold", name: "Lassi Lemon Soda Sweet", price: 58 },
+  { id: "bev-c7n", category: "Beverages", subcategory: "Cold", name: "Lassi Lemon Soda Salt", price: 58 },
   { id: "bev-c8", category: "Beverages", subcategory: "Cold", name: "Rose Lassi", price: 68 },
   { id: "bev-c9", category: "Beverages", subcategory: "Cold", name: "Kesar Elaichi Lassi", price: 78 },
   { id: "bev-c10", category: "Beverages", subcategory: "Cold", name: "Lemon Ice Tea", price: 108 },
@@ -188,8 +191,10 @@ export const MENU_ITEMS: MenuItem[] = [
 
   // RAITA
   { id: "ra1", category: "Raita", name: "Plain Dahi", price: 59 },
-  { id: "ra2", category: "Raita", name: "Bundi Raita / Veg. Raita", price: 79 },
-  { id: "ra3", category: "Raita", name: "Pineapple Raita / Fruit Raita", price: 98 },
+  { id: "ra2a", category: "Raita", name: "Bundi Raita", price: 79 },
+  { id: "ra2b", category: "Raita", name: "Veg. Raita", price: 79 },
+  { id: "ra3a", category: "Raita", name: "Pineapple Raita", price: 98 },
+  { id: "ra3b", category: "Raita", name: "Fruit Raita", price: 98 },
 
   // DAL MAIN COURSE
   { id: "dal1", category: "Dal Main Course", name: "Dal Fry", price: 118 },
@@ -268,12 +273,18 @@ export const MENU_ITEMS: MenuItem[] = [
   { id: "tan15", category: "Tandoor", name: "Amul Butter Tikiya (20g)", price: 20 },
 
   // ICE CREAM
-  { id: "ic1", category: "Ice Cream", name: "Vanilla / Strawberry", price: 40 },
-  { id: "ic2", category: "Ice Cream", name: "Butter Scotch / Chocolate", price: 60 },
-  { id: "ic3", category: "Ice Cream", name: "Mango / Pineapple", price: 60 },
-  { id: "ic4", category: "Ice Cream", name: "American Nuts / Kaju Kishmish", price: 60 },
-  { id: "ic5", category: "Ice Cream", name: "Kesar Pista / Rajbhog", price: 60 },
-  { id: "ic6", category: "Ice Cream", name: "Tutti Frutti / Black Currant", price: 60 },
+  { id: "ic1a", category: "Ice Cream", name: "Vanilla Ice Cream", price: 40 },
+  { id: "ic1b", category: "Ice Cream", name: "Strawberry Ice Cream", price: 40 },
+  { id: "ic2a", category: "Ice Cream", name: "Butter Scotch Ice Cream", price: 60 },
+  { id: "ic2b", category: "Ice Cream", name: "Chocolate Ice Cream", price: 60 },
+  { id: "ic3a", category: "Ice Cream", name: "Mango Ice Cream", price: 60 },
+  { id: "ic3b", category: "Ice Cream", name: "Pineapple Ice Cream", price: 60 },
+  { id: "ic4a", category: "Ice Cream", name: "American Nuts Ice Cream", price: 60 },
+  { id: "ic4b", category: "Ice Cream", name: "Kaju Kishmish Ice Cream", price: 60 },
+  { id: "ic5a", category: "Ice Cream", name: "Kesar Pista Ice Cream", price: 60 },
+  { id: "ic5b", category: "Ice Cream", name: "Rajbhog Ice Cream", price: 60 },
+  { id: "ic6a", category: "Ice Cream", name: "Tutti Frutti Ice Cream", price: 60 },
+  { id: "ic6b", category: "Ice Cream", name: "Black Currant Ice Cream", price: 60 },
 
   // SPECIAL COMBOS
   { id: "sc1", category: "Special Combos", name: "Chinese Platter — Manchurian + Fried Rice + Chilli Paneer Chowmein + Fries", price: 199 },
