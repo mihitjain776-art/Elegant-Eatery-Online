@@ -7,6 +7,34 @@ import { Button } from "@/components/ui/Button";
 import { formatCurrency, cn } from "@/lib/utils";
 import { useSearch } from "wouter";
 
+const CATEGORY_IMAGES: Record<string, string> = {
+  "Beverages": "categories/beverages.png",
+  "Maggi Special": "categories/maggi-special.png",
+  "Italian Cafe": "categories/italian-cafe.png",
+  "Tandoori Tikka": "categories/tandoori-tikka.png",
+  "South Indian": "categories/south-indian.png",
+  "Desi Snack": "categories/desi-snack.png",
+  "Mocktails": "categories/mocktails.png",
+  "Sandwich & Burgers": "categories/sandwich-burgers.png",
+  "Pizzeria": "categories/pizzeria.png",
+  "Pasta": "categories/pasta.png",
+  "Shakes": "categories/beverages.png",
+  "Desserts": "categories/desi-snack.png",
+  "Soup": "categories/south-indian.png",
+  "Chinese": "categories/pasta.png",
+  "Mini Meal": "categories/south-indian.png",
+  "Salad & Papad": "categories/desi-snack.png",
+  "Raita": "categories/beverages.png",
+  "Dal Main Course": "categories/tandoori-tikka.png",
+  "Special Paneer": "categories/tandoori-tikka.png",
+  "Indian Special": "categories/tandoori-tikka.png",
+  "Rajasthani Special": "categories/tandoori-tikka.png",
+  "Golden Rice": "categories/south-indian.png",
+  "Tandoor": "categories/tandoori-tikka.png",
+  "Ice Cream": "categories/mocktails.png",
+  "Special Combos": "categories/maggi-special.png",
+};
+
 export default function Menu() {
   const search = useSearch();
   const categoryFromUrl = new URLSearchParams(search).get("category") as typeof MENU_CATEGORIES[number] | null;
@@ -79,7 +107,7 @@ export default function Menu() {
               >
                 <div className="sm:w-32 sm:h-32 w-full h-48 rounded-xl overflow-hidden shrink-0">
                   <img 
-                    src={`${import.meta.env.BASE_URL}images/dish-placeholder.png`}
+                    src={`${import.meta.env.BASE_URL}images/${CATEGORY_IMAGES[activeCategory] ?? "dish-placeholder.png"}`}
                     alt={item.name}
                     className="w-full h-full object-cover"
                   />

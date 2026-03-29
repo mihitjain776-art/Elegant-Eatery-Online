@@ -100,7 +100,7 @@ export default function Checkout() {
       <div className="pt-32 pb-24 min-h-[60vh] flex flex-col items-center justify-center text-center px-4">
         <h2 className="font-display text-3xl mb-4">Your Cart is Empty</h2>
         <p className="text-muted-foreground mb-8">Add some delicious items from our menu before checking out.</p>
-        <Button onClick={() => setLocation("/menu")}>Browse Menu</Button>
+        <Button onClick={() => window.history.back()}>Go Back</Button>
       </div>
     );
   }
@@ -110,11 +110,11 @@ export default function Checkout() {
       <div className="container mx-auto px-4 md:px-6 max-w-6xl">
         
         <button 
-          onClick={() => setLocation("/menu")}
+          onClick={() => window.history.back()}
           className="flex items-center text-muted-foreground hover:text-foreground mb-8 transition-colors"
         >
           <ArrowLeft size={16} className="mr-2" />
-          Back to Menu
+          Back
         </button>
 
         <h1 className="font-display text-4xl font-bold mb-10">Checkout</h1>
