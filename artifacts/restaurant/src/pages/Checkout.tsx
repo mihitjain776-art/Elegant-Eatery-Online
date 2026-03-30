@@ -1,27 +1,38 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useLocation } from "wouter";
-import { Smartphone, Truck, ArrowLeft, Loader2, CheckCircle2, IndianRupee } from "lucide-react";
+import { Truck, ArrowLeft, Loader2, CheckCircle2, IndianRupee, Tag } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useCreateOrder } from "@workspace/api-client-react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { formatCurrency, cn } from "@/lib/utils";
+import { useLang } from "@/context/LanguageContext";
+import { UI } from "@/data/translations";
 
-const checkoutSchema = z.object({
-  customerName: z.string().min(2, "Name must be at least 2 characters"),
-  phone: z.string().min(10, "Enter a valid 10-digit mobile number").max(13),
-  address: z.string().min(5, "Please provide a delivery address"),
-  paymentMethod: z.enum(["cash_on_delivery", "upi"], {
-    required_error: "Please select a payment method",
-  }),
-});
-
-type CheckoutFormValues = z.infer<typeof checkoutSchema>;
+const UPI_DISCOUNT = 0.10;
 
 export default function Checkout() {
+  const { lang } = useLang();
+  const t = UI[lang];
+
+  const schema = useMemo(
+    () =>
+      z.object({
+        customerName: z.string().min(2, t.nameError),
+        phone: z.string().min(10, t.phoneError).max(13),
+        address: z.string().min(5, t.addressError),
+        paymentMethod: z.enum(["cash_on_delivery", "upi"], {
+          required_error: t.paymentError,
+        }),
+      }),
+    [lang]
+  );
+
+  type CheckoutFormValues = z.infer<typeof schema>;
+
   const [, setLocation] = useLocation();
   const { items, subtotal, clearCart } = useCart();
   const [isSuccess, setIsSuccess] = useState(false);
@@ -30,7 +41,7 @@ export default function Checkout() {
   const createOrderMutation = useCreateOrder();
 
   const form = useForm<CheckoutFormValues>({
-    resolver: zodResolver(checkoutSchema),
+    resolver: zodResolver(schema),
     defaultValues: {
       customerName: "",
       phone: "",
@@ -39,8 +50,10 @@ export default function Checkout() {
     },
   });
 
-  const tax = subtotal * 0.08;
-  const total = subtotal + tax;
+  const paymentMethod = form.watch("paymentMethod");
+  const isUpi = paymentMethod === "upi";
+  const discountAmount = isUpi ? subtotal * UPI_DISCOUNT : 0;
+  const total = subtotal - discountAmount;
 
   const onSubmit = (data: CheckoutFormValues) => {
     if (items.length === 0) return;
@@ -82,16 +95,19 @@ export default function Checkout() {
           <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-5">
             <CheckCircle2 size={32} className="text-green-600" />
           </div>
-          <h1 className="font-display text-3xl font-bold mb-3">Order Confirmed!</h1>
+          <h1 className="font-display text-3xl font-bold mb-3">{t.orderConfirmed}</h1>
           <p className="text-muted-foreground mb-6 text-sm leading-relaxed">
-            Thank you, <strong>{form.getValues("customerName")}</strong>! Your order is being prepared and will be delivered soon.
+            {lang === "hi"
+              ? <>धन्यवाद, <strong>{form.getValues("customerName")}</strong>! {t.thankYouMsg}</>
+              : <>Thank you, <strong>{form.getValues("customerName")}</strong>! {t.thankYouMsg}</>
+            }
           </p>
           <div className="bg-muted p-4 rounded-xl mb-6 border border-border">
-            <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Order Reference</p>
+            <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1">{t.orderRef}</p>
             <p className="font-mono text-xl font-bold text-foreground">#{orderId ?? "MM-001"}</p>
           </div>
           <Button onClick={() => setLocation("/")} className="w-full h-12 rounded-xl text-base">
-            Return to Home
+            {t.returnHome}
           </Button>
         </div>
       </div>
@@ -101,9 +117,9 @@ export default function Checkout() {
   if (items.length === 0) {
     return (
       <div className="pt-32 pb-24 min-h-[60vh] flex flex-col items-center justify-center text-center px-4">
-        <h2 className="font-display text-3xl mb-4">Your Cart is Empty</h2>
-        <p className="text-muted-foreground mb-8">Add some delicious items before checking out.</p>
-        <Button onClick={() => window.history.back()}>Go Back</Button>
+        <h2 className="font-display text-3xl mb-4">{t.cartEmpty}</h2>
+        <p className="text-muted-foreground mb-8">{t.cartEmptyMsg}</p>
+        <Button onClick={() => window.history.back()}>{t.goBack}</Button>
       </div>
     );
   }
@@ -118,10 +134,10 @@ export default function Checkout() {
           className="flex items-center text-muted-foreground hover:text-foreground mb-6 transition-colors"
         >
           <ArrowLeft size={16} className="mr-1.5" />
-          Back
+          {t.back}
         </button>
 
-        <h1 className="font-display text-3xl font-bold mb-6">Checkout</h1>
+        <h1 className="font-display text-3xl font-bold mb-6">{t.checkout}</h1>
 
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
 
@@ -129,15 +145,15 @@ export default function Checkout() {
           <section className="bg-card rounded-2xl border border-border shadow-sm p-5 space-y-4">
             <h2 className="font-semibold text-base flex items-center gap-2">
               <span className="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold">1</span>
-              Delivery Details
+              {t.deliveryDetails}
             </h2>
 
             {/* Name */}
             <div>
-              <label className="block text-sm font-medium mb-1.5">Full Name</label>
+              <label className="block text-sm font-medium mb-1.5">{t.fullName}</label>
               <Input
                 {...form.register("customerName")}
-                placeholder="Your name"
+                placeholder={t.namePlaceholder}
                 className={cn("h-11 text-base", form.formState.errors.customerName ? "border-destructive" : "")}
               />
               {form.formState.errors.customerName && (
@@ -147,7 +163,7 @@ export default function Checkout() {
 
             {/* Phone */}
             <div>
-              <label className="block text-sm font-medium mb-1.5">Mobile Number</label>
+              <label className="block text-sm font-medium mb-1.5">{t.mobileNumber}</label>
               <div className="flex">
                 <span className="inline-flex items-center px-3 rounded-l-md border border-r-0 border-input bg-muted text-muted-foreground text-sm">
                   +91
@@ -157,7 +173,7 @@ export default function Checkout() {
                   type="tel"
                   inputMode="numeric"
                   maxLength={10}
-                  placeholder="10-digit number"
+                  placeholder={t.phonePlaceholder}
                   className={cn("h-11 text-base rounded-l-none", form.formState.errors.phone ? "border-destructive" : "")}
                 />
               </div>
@@ -168,10 +184,10 @@ export default function Checkout() {
 
             {/* Address */}
             <div>
-              <label className="block text-sm font-medium mb-1.5">Delivery Address</label>
+              <label className="block text-sm font-medium mb-1.5">{t.deliveryAddress}</label>
               <textarea
                 {...form.register("address")}
-                placeholder="House no., street, area, city..."
+                placeholder={t.addressPlaceholder}
                 rows={3}
                 className={cn(
                   "flex w-full rounded-md border border-input bg-background px-3 py-2.5 text-base ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary resize-none",
@@ -188,14 +204,14 @@ export default function Checkout() {
           <section className="bg-card rounded-2xl border border-border shadow-sm p-5 space-y-3">
             <h2 className="font-semibold text-base flex items-center gap-2">
               <span className="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold">2</span>
-              Payment Method
+              {t.paymentMethod}
             </h2>
 
             {[
-              { id: "cash_on_delivery", label: "Cash on Delivery", sub: "Pay when your order arrives", icon: Truck },
-              { id: "upi", label: "UPI", sub: "Google Pay, PhonePe, Paytm etc.", icon: IndianRupee },
+              { id: "cash_on_delivery", label: t.cashOnDelivery, sub: t.cashSub, icon: Truck, badge: null },
+              { id: "upi", label: t.upi, sub: t.upiSub, icon: IndianRupee, badge: t.upiDiscount },
             ].map((method) => {
-              const selected = form.watch("paymentMethod") === method.id;
+              const selected = paymentMethod === method.id;
               return (
                 <label
                   key={method.id}
@@ -220,14 +236,17 @@ export default function Checkout() {
                   >
                     {selected && <div className="w-2.5 h-2.5 bg-primary rounded-full" />}
                   </div>
-                  <method.icon
-                    size={20}
-                    className={selected ? "text-primary" : "text-muted-foreground"}
-                  />
+                  <method.icon size={20} className={selected ? "text-primary" : "text-muted-foreground"} />
                   <div className="flex-1">
                     <p className="font-semibold text-sm">{method.label}</p>
                     <p className="text-xs text-muted-foreground">{method.sub}</p>
                   </div>
+                  {method.badge && (
+                    <span className="flex items-center gap-1 text-xs font-semibold text-green-700 bg-green-100 px-2 py-0.5 rounded-full">
+                      <Tag size={10} />
+                      {method.badge}
+                    </span>
+                  )}
                 </label>
               );
             })}
@@ -241,7 +260,7 @@ export default function Checkout() {
           <section className="bg-card rounded-2xl border border-border shadow-sm p-5">
             <h2 className="font-semibold text-base flex items-center gap-2 mb-4">
               <span className="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold">3</span>
-              Order Summary
+              {t.orderSummary}
             </h2>
 
             <div className="space-y-2.5 mb-4 max-h-52 overflow-y-auto">
@@ -258,15 +277,20 @@ export default function Checkout() {
 
             <div className="border-t border-border pt-3 space-y-2 text-sm">
               <div className="flex justify-between text-muted-foreground">
-                <span>Subtotal</span>
+                <span>{t.subtotal}</span>
                 <span>{formatCurrency(subtotal)}</span>
               </div>
-              <div className="flex justify-between text-muted-foreground">
-                <span>Taxes (8%)</span>
-                <span>{formatCurrency(tax)}</span>
-              </div>
+              {isUpi && (
+                <div className="flex justify-between text-green-700 font-medium">
+                  <span className="flex items-center gap-1">
+                    <Tag size={12} />
+                    {t.discount}
+                  </span>
+                  <span>− {formatCurrency(discountAmount)}</span>
+                </div>
+              )}
               <div className="flex justify-between font-display text-xl font-bold text-primary pt-2 border-t border-border">
-                <span>Total</span>
+                <span>{t.total}</span>
                 <span>{formatCurrency(total)}</span>
               </div>
             </div>
@@ -275,7 +299,7 @@ export default function Checkout() {
           {/* ── Error ── */}
           {createOrderMutation.isError && (
             <div className="p-4 bg-destructive/10 text-destructive rounded-xl text-sm border border-destructive/20">
-              Failed to place order. Please try again.
+              {t.orderFailed}
             </div>
           )}
 
@@ -288,14 +312,14 @@ export default function Checkout() {
             {createOrderMutation.isPending ? (
               <>
                 <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                Placing Order...
+                {t.placingOrder}
               </>
             ) : (
-              `Place Order • ${formatCurrency(total)}`
+              `${t.placeOrder} • ${formatCurrency(total)}`
             )}
           </Button>
           <p className="text-xs text-center text-muted-foreground pb-4">
-            By placing this order you agree to our Terms of Service.
+            {t.termsNote}
           </p>
         </form>
       </div>
