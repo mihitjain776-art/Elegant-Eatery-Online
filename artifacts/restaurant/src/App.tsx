@@ -12,6 +12,7 @@ import { CartDrawer } from "@/components/cart/CartDrawer";
 import Home from "@/pages/Home";
 import CategoryPage from "@/pages/CategoryPage";
 import Checkout from "@/pages/Checkout";
+import Admin from "@/pages/Admin";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
@@ -62,6 +63,27 @@ function Router() {
   );
 }
 
+function AppShell() {
+  const [location] = useLocation();
+  if (location === "/admin") {
+    return (
+      <Switch>
+        <Route path="/admin" component={Admin} />
+      </Switch>
+    );
+  }
+  return (
+    <div className="flex flex-col min-h-screen relative">
+      <Navbar />
+      <main className="flex-grow">
+        <Router />
+      </main>
+      <Footer />
+      <CartDrawer />
+    </div>
+  );
+}
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
@@ -69,14 +91,7 @@ function App() {
         <CartProvider>
           <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
             <ScrollToTop />
-            <div className="flex flex-col min-h-screen relative">
-              <Navbar />
-              <main className="flex-grow">
-                <Router />
-              </main>
-              <Footer />
-              <CartDrawer />
-            </div>
+            <AppShell />
           </WouterRouter>
         </CartProvider>
       </LanguageProvider>

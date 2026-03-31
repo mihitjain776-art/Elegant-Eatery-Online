@@ -13,40 +13,6 @@ import { useLang } from "@/context/LanguageContext";
 import { UI } from "@/data/translations";
 
 const UPI_DISCOUNT = 0.10;
-const WHATSAPP_NUMBER = "919588257699";
-
-function buildWhatsAppMessage(
-  orderId: number | null,
-  data: { customerName: string; phone: string; address: string; paymentMethod: string },
-  items: { name: string; quantity: number; price: number }[],
-  subtotal: number,
-  discountAmount: number,
-  total: number
-): string {
-  const payLabel = data.paymentMethod === "upi" ? "UPI" : "Cash on Delivery";
-  const itemLines = items
-    .map((i) => `  • ${i.name} × ${i.quantity}  ₹${(i.price * i.quantity).toFixed(2)}`)
-    .join("\n");
-
-  const discountLine =
-    discountAmount > 0
-      ? `\n💸 UPI Discount (10%): -₹${discountAmount.toFixed(2)}`
-      : "";
-
-  return (
-    `🍽️ *NEW ORDER — Mannat Dhaba*\n` +
-    `━━━━━━━━━━━━━━━━━━━━\n` +
-    `🔖 Order #${orderId ?? "—"}\n\n` +
-    `👤 *Customer*: ${data.customerName}\n` +
-    `📞 *Phone*: +91 ${data.phone}\n` +
-    `📍 *Address*: ${data.address}\n` +
-    `💳 *Payment*: ${payLabel}\n\n` +
-    `🛒 *Items*:\n${itemLines}\n` +
-    `━━━━━━━━━━━━━━━━━━━━\n` +
-    `Subtotal: ₹${subtotal.toFixed(2)}${discountLine}\n` +
-    `✅ *Total: ₹${total.toFixed(2)}*`
-  );
-}
 
 export default function Checkout() {
   const { lang } = useLang();
@@ -110,22 +76,10 @@ export default function Checkout() {
       },
       {
         onSuccess: (response) => {
-          const newOrderId = response.id;
-          setOrderId(newOrderId);
+          setOrderId(response.id);
           setIsSuccess(true);
           clearCart();
           window.scrollTo(0, 0);
-
-          const msg = buildWhatsAppMessage(
-            newOrderId,
-            data,
-            items,
-            subtotal,
-            discountAmount,
-            total
-          );
-          const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-          window.open(waUrl, "_blank", "noopener,noreferrer");
         },
         onError: (error) => {
           console.error("Order failed:", error);
@@ -151,14 +105,6 @@ export default function Checkout() {
           <div className="bg-muted p-4 rounded-xl mb-4 border border-border">
             <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1">{t.orderRef}</p>
             <p className="font-mono text-xl font-bold text-foreground">#{orderId ?? "MM-001"}</p>
-          </div>
-          <div className="bg-green-50 border border-green-200 rounded-xl p-3 mb-6 flex items-start gap-2 text-left">
-            <span className="text-lg leading-none mt-0.5">📲</span>
-            <p className="text-xs text-green-800 leading-relaxed">
-              {lang === "hi"
-                ? "WhatsApp खुल गया होगा — बस एक बार Send दबाएं और हमें ऑर्डर मिल जाएगा।"
-                : "WhatsApp has opened — just tap Send once and we'll receive your order details instantly."}
-            </p>
           </div>
           <Button onClick={() => setLocation("/")} className="w-full h-12 rounded-xl text-base">
             {t.returnHome}
