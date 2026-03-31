@@ -114,8 +114,11 @@ export default function Home() {
             transition={{ duration: 1, ease: "easeOut" }}
           >
             <h1
-              className="font-display text-5xl md:text-7xl text-white font-bold mb-6 drop-shadow-lg leading-tight"
-              style={lang === "hi" ? { fontFamily: "'Yatra One', serif", fontWeight: 400 } : {}}
+              className="font-display text-5xl md:text-7xl text-white font-bold mb-6 leading-tight"
+              style={{
+                textShadow: "0 2px 16px rgba(0,0,0,0.95), 0 6px 40px rgba(0,0,0,0.75), 0 0 80px rgba(0,0,0,0.5)",
+                ...(lang === "hi" ? { fontFamily: "'Yatra One', serif", fontWeight: 400 } : {}),
+              }}
             >
               {t.heroLine1} <br />
               <span
@@ -157,7 +160,7 @@ export default function Home() {
       </section>
 
       {/* Categories — seamlessly continues from texture */}
-      <section className="py-12 relative">
+      <section className="pt-8 pb-6 relative">
         {/* Gradient overlay: transparent at top so hero bleeds in, then settles to background wash */}
         <div
           className="absolute inset-0"
@@ -168,8 +171,36 @@ export default function Home() {
         />
 
         <div className="relative z-10 container mx-auto px-4 max-w-4xl">
-          <div className="text-center mb-8">
-            <h2 className="font-display text-3xl font-bold text-foreground mb-2">
+          <div className="text-center mb-6 relative">
+            {/* Animated ambient glow behind the title */}
+            <motion.div
+              aria-hidden
+              className="absolute inset-x-0 top-1/2 -translate-y-1/2 pointer-events-none"
+              animate={{ scale: [1, 1.12, 1], opacity: [0.28, 0.48, 0.28] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              style={{
+                height: 80,
+                background:
+                  "radial-gradient(ellipse 60% 100% at 50% 50%, rgba(201,153,58,0.35) 0%, transparent 75%)",
+                filter: "blur(12px)",
+              }}
+            />
+            {/* Subtle slow-spinning ring ornament */}
+            <motion.div
+              aria-hidden
+              className="absolute inset-x-0 top-1/2 -translate-y-1/2 mx-auto pointer-events-none"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+              style={{
+                width: 140,
+                height: 140,
+                margin: "0 auto",
+                borderRadius: "50%",
+                border: "1px solid rgba(201,153,58,0.18)",
+                boxShadow: "0 0 0 8px rgba(201,153,58,0.06)",
+              }}
+            />
+            <h2 className="relative font-display text-3xl font-bold text-foreground mb-2">
               {t.whatWouldYouLike}
             </h2>
             <div className="h-1 w-14 bg-accent mx-auto rounded-full" />
@@ -223,7 +254,7 @@ export default function Home() {
       </section>
 
       {/* Chef Quote — Rajasthani texture with rich sepia overlay, feathered edges */}
-      <section className="py-16 relative overflow-hidden">
+      <section className="py-10 relative overflow-hidden">
         {/* Gradient top edge — blends from category section into dark quote section */}
         <div
           className="absolute inset-x-0 top-0 h-20 z-10 pointer-events-none"
