@@ -102,11 +102,7 @@ export default function Checkout() {
               : <>Thank you, <strong>{form.getValues("customerName")}</strong>! {t.thankYouMsg}</>
             }
           </p>
-          <div className="bg-muted p-4 rounded-xl mb-4 border border-border">
-            <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1">{t.orderRef}</p>
-            <p className="font-mono text-xl font-bold text-foreground">#{orderId ?? "MM-001"}</p>
-          </div>
-          <Button onClick={() => setLocation("/")} className="w-full h-12 rounded-xl text-base">
+          <Button onClick={() => setLocation("/")} className="w-full h-12 rounded-xl text-base mt-2">
             {t.returnHome}
           </Button>
         </div>

@@ -5,32 +5,34 @@ import { MENU_ITEMS, MENU_CATEGORIES, toSlug } from "@/data/menu";
 import { useLang } from "@/context/LanguageContext";
 import { UI, CATEGORY_NAME_HI, CATEGORY_DESC_HI } from "@/data/translations";
 
-const CATEGORY_EMOJI: Record<string, string> = {
-  Beverages: "☕",
-  "Maggi Special": "🍜",
-  "Italian Cafe": "🫖",
-  "Tandoori Tikka": "🔥",
-  "South Indian": "🥥",
-  "Desi Snack": "🥘",
-  Mocktails: "🍹",
-  "Sandwich & Burgers": "🍔",
-  Pizzeria: "🍕",
-  Pasta: "🍝",
-  Shakes: "🥤",
-  Desserts: "🍫",
-  Soup: "🥣",
-  Chinese: "🥢",
-  "Mini Meal": "🍱",
-  "Salad & Papad": "🥗",
-  Raita: "🥛",
-  "Dal Main Course": "🍲",
-  "Special Paneer": "🧀",
-  "Indian Special": "🍛",
-  "Rajasthani Special": "👑",
-  "Golden Rice": "🍚",
-  Tandoor: "🫓",
-  "Ice Cream": "🍦",
-  "Special Combos": "🎯",
+const BASE = import.meta.env.BASE_URL;
+
+const CATEGORY_IMAGE: Record<string, string> = {
+  "Beverages":         `${BASE}images/categories/beverages.png`,
+  "Maggi Special":     `${BASE}images/categories/maggi-special.png`,
+  "Italian Cafe":      `${BASE}images/categories/italian-cafe.png`,
+  "Tandoori Tikka":    `${BASE}images/categories/tandoori-tikka.png`,
+  "South Indian":      `${BASE}images/categories/south-indian.png`,
+  "Desi Snack":        `${BASE}images/categories/desi-snack.png`,
+  "Mocktails":         `${BASE}images/categories/mocktails.png`,
+  "Sandwich & Burgers":`${BASE}images/categories/sandwich-burgers.png`,
+  "Pizzeria":          `${BASE}images/categories/pizzeria.png`,
+  "Pasta":             `${BASE}images/categories/pasta.png`,
+  "Shakes":            "https://images.unsplash.com/photo-1568702846-7e20f92c8e7?auto=format&fit=crop&w=96&h=96&q=80",
+  "Desserts":          "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=96&h=96&q=80",
+  "Soup":              "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=96&h=96&q=80",
+  "Chinese":           "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=96&h=96&q=80",
+  "Mini Meal":         "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=96&h=96&q=80",
+  "Salad & Papad":     "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=96&h=96&q=80",
+  "Raita":             "https://images.unsplash.com/photo-1571160862942-03ac6d3e0a44?auto=format&fit=crop&w=96&h=96&q=80",
+  "Dal Main Course":   "https://images.unsplash.com/photo-1548943487-a2e4e43b4853?auto=format&fit=crop&w=96&h=96&q=80",
+  "Special Paneer":    "https://images.unsplash.com/photo-1631942696687-5be0e1b9e1f8?auto=format&fit=crop&w=96&h=96&q=80",
+  "Indian Special":    "https://images.unsplash.com/photo-1585064474703-4d5c4c25bc54?auto=format&fit=crop&w=96&h=96&q=80",
+  "Rajasthani Special":"https://images.unsplash.com/photo-1574781862393-f2f16a5fc1be?auto=format&fit=crop&w=96&h=96&q=80",
+  "Golden Rice":       "https://images.unsplash.com/photo-1563379091339-03246963d7d4?auto=format&fit=crop&w=96&h=96&q=80",
+  "Tandoor":           "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=96&h=96&q=80",
+  "Ice Cream":         "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=96&h=96&q=80",
+  "Special Combos":    "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=96&h=96&q=80",
 };
 
 const CATEGORY_DESC_EN: Record<string, string> = {
@@ -77,35 +79,32 @@ export default function Home() {
       : (CATEGORY_DESC_EN[cat] ?? "");
 
   return (
-    /* Texture is the true base layer of the whole page */
     <div
       className="flex flex-col min-h-screen"
       style={{
-        backgroundImage: `url(${import.meta.env.BASE_URL}images/texture-bg.jpg)`,
+        backgroundImage: `url(${BASE}images/texture-bg.jpg)`,
         backgroundSize: "600px auto",
         backgroundRepeat: "repeat",
         backgroundAttachment: "fixed",
       }}
     >
-      {/* Hero — photo dissolves into texture below via CSS mask */}
+      {/* Hero — photo fades into texture below via CSS mask */}
       <section className="relative h-[68vh] min-h-[440px] flex items-center justify-center">
-        {/* CSS mask makes the photo+overlay physically fade to transparent,
-            so the parent's Rajasthani texture bleeds through seamlessly */}
         <div
           className="absolute inset-0 z-0"
           style={{
             WebkitMaskImage:
-              "linear-gradient(to bottom, black 35%, rgba(0,0,0,0.6) 65%, transparent 90%)",
+              "linear-gradient(to bottom, black 30%, rgba(0,0,0,0.7) 60%, rgba(0,0,0,0.2) 82%, transparent 100%)",
             maskImage:
-              "linear-gradient(to bottom, black 35%, rgba(0,0,0,0.6) 65%, transparent 90%)",
+              "linear-gradient(to bottom, black 30%, rgba(0,0,0,0.7) 60%, rgba(0,0,0,0.2) 82%, transparent 100%)",
           }}
         >
           <img
-            src={`${import.meta.env.BASE_URL}images/hero-dining.png`}
+            src={`${BASE}images/hero-dining.png`}
             alt="Elegant dining room"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black/20" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/55 to-black/10" />
         </div>
 
         <div className="relative z-10 text-center px-4 max-w-3xl mx-auto mt-16">
@@ -127,29 +126,26 @@ export default function Home() {
               </span>
             </h1>
 
-            {/* Tagline — frosted pill so it stays readable against any background */}
+            {/* Tagline — stronger frosted pill, no border */}
             <div className="inline-block">
-              {/* Top ornament line */}
               <div className="flex items-center gap-3 mb-2">
                 <div className="flex-1 h-px bg-[#c9993a]/80" />
                 <span style={{ color: "#c9993a", fontSize: "10px" }}>◆</span>
                 <div className="flex-1 h-px bg-[#c9993a]/80" />
               </div>
               <p
-                className="text-sm md:text-[15px] font-medium tracking-widest uppercase px-6 py-2 rounded-sm"
+                className="text-sm md:text-[15px] font-medium tracking-widest uppercase px-6 py-2.5 rounded-sm"
                 style={{
                   color: "#f5e6c0",
-                  background: "rgba(30,12,4,0.62)",
-                  backdropFilter: "blur(6px)",
-                  WebkitBackdropFilter: "blur(6px)",
-                  border: "1px solid rgba(201,153,58,0.45)",
-                  textShadow: "0 1px 6px rgba(0,0,0,0.8)",
-                  letterSpacing: "0.12em",
+                  background: "rgba(15,6,2,0.88)",
+                  backdropFilter: "blur(8px)",
+                  WebkitBackdropFilter: "blur(8px)",
+                  textShadow: "0 1px 6px rgba(0,0,0,0.9)",
+                  letterSpacing: "0.14em",
                 }}
               >
                 {t.heroSub}
               </p>
-              {/* Bottom ornament line */}
               <div className="flex items-center gap-3 mt-2">
                 <div className="flex-1 h-px bg-[#c9993a]/80" />
                 <span style={{ color: "#c9993a", fontSize: "10px" }}>◆</span>
@@ -160,10 +156,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Categories — sits directly on the texture (no second background needed) */}
+      {/* Categories — seamlessly continues from texture */}
       <section className="py-12 relative">
-        {/* Light wash so cards read clearly against texture */}
-        <div className="absolute inset-0 bg-background/60" />
+        {/* Gradient overlay: transparent at top so hero bleeds in, then settles to background wash */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to bottom, transparent 0%, rgba(var(--background-channel, 255 252 248) / 0.55) 10%, rgba(255,252,248,0.62) 40%)",
+          }}
+        />
 
         <div className="relative z-10 container mx-auto px-4 max-w-4xl">
           <div className="text-center mb-8">
@@ -174,60 +176,81 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {MENU_CATEGORIES.map((category, index) => (
-              <motion.div
-                key={category}
-                initial={{ opacity: 0, x: -16 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: index * 0.04, duration: 0.35 }}
-              >
-                <Link href={`/category/${toSlug(category)}`}>
-                  <div className="flex items-center gap-4 p-4 rounded-2xl border border-white/60 bg-white/75 backdrop-blur-sm cursor-pointer hover:bg-white/90 hover:shadow-md hover:border-primary/30 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.99]">
-                    <div className="w-12 h-12 bg-primary/10 border border-primary/20 rounded-xl flex items-center justify-center text-2xl shrink-0">
-                      {CATEGORY_EMOJI[category] ?? "🍽️"}
+            {MENU_CATEGORIES.map((category, index) => {
+              const imgSrc = CATEGORY_IMAGE[category] ?? `${BASE}images/dish-placeholder.png`;
+              return (
+                <motion.div
+                  key={category}
+                  initial={{ opacity: 0, x: -16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: index * 0.04, duration: 0.35 }}
+                >
+                  <Link href={`/category/${toSlug(category)}`}>
+                    <div className="flex items-center gap-4 p-4 rounded-2xl border border-white/60 bg-white/75 backdrop-blur-sm cursor-pointer hover:bg-white/90 hover:shadow-md hover:border-primary/30 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.99]">
+                      <div className="w-12 h-12 rounded-xl overflow-hidden shrink-0 border border-black/8 shadow-sm">
+                        <img
+                          src={imgSrc}
+                          alt={category}
+                          className="w-full h-full object-cover"
+                          onError={(e) => {
+                            (e.currentTarget as HTMLImageElement).src = `${BASE}images/dish-placeholder.png`;
+                          }}
+                        />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <h3 className="font-display text-lg font-bold text-foreground leading-tight">
+                          {categoryName(category)}
+                        </h3>
+                        <p className="text-muted-foreground text-sm mt-0.5 truncate">
+                          {categoryDesc(category)}
+                        </p>
+                        <span className="text-xs font-medium text-muted-foreground/60 mt-0.5 block">
+                          {getItemCount(category)}{" "}
+                          {lang === "hi" ? "आइटम" : "items"}
+                        </span>
+                      </div>
+                      <ChevronRight
+                        size={20}
+                        className="text-muted-foreground shrink-0"
+                      />
                     </div>
-                    <div className="flex-1 min-w-0">
-                      <h3 className="font-display text-lg font-bold text-foreground leading-tight">
-                        {categoryName(category)}
-                      </h3>
-                      <p className="text-muted-foreground text-sm mt-0.5 truncate">
-                        {categoryDesc(category)}
-                      </p>
-                      <span className="text-xs font-medium text-muted-foreground/60 mt-0.5 block">
-                        {getItemCount(category)}{" "}
-                        {lang === "hi" ? "आइटम" : "items"}
-                      </span>
-                    </div>
-                    <ChevronRight
-                      size={20}
-                      className="text-muted-foreground shrink-0"
-                    />
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
+                  </Link>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Chef Quote — Rajasthani texture with rich sepia overlay */}
+      {/* Chef Quote — Rajasthani texture with rich sepia overlay, feathered edges */}
       <section className="py-16 relative overflow-hidden">
-        {/* Deep sepia-maroon wash over the same fixed texture */}
+        {/* Gradient top edge — blends from category section into dark quote section */}
+        <div
+          className="absolute inset-x-0 top-0 h-20 z-10 pointer-events-none"
+          style={{
+            background: "linear-gradient(to bottom, rgba(255,252,248,0.55) 0%, transparent 100%)",
+          }}
+        />
+        {/* Deep sepia-maroon wash */}
         <div
           className="absolute inset-0"
-          style={{ background: "rgba(45,14,6,0.82)" }}
+          style={{ background: "rgba(45,14,6,0.84)" }}
         />
-        {/* Subtle top/bottom texture-blend gradient so it flows into the sections */}
-        <div className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-transparent to-transparent" />
+        {/* Gradient bottom edge — blends out cleanly */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-16 z-10 pointer-events-none"
+          style={{
+            background: "linear-gradient(to top, rgba(45,14,6,0.0) 0%, transparent 100%)",
+          }}
+        />
 
-        <div className="relative z-10 container mx-auto px-4 text-center">
+        <div className="relative z-20 container mx-auto px-4 text-center">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            {/* Top ornament */}
             <div className="flex items-center gap-4 max-w-xs mx-auto mb-6">
               <div className="flex-1 h-px bg-[#c9993a]/60" />
               <span style={{ color: "#c9993a", fontSize: "14px" }}>❋</span>
@@ -247,7 +270,6 @@ export default function Home() {
               {t.chefName}
             </p>
 
-            {/* Bottom ornament */}
             <div className="flex items-center gap-4 max-w-xs mx-auto mt-6">
               <div className="flex-1 h-px bg-[#c9993a]/60" />
               <span style={{ color: "#c9993a", fontSize: "14px" }}>❋</span>
