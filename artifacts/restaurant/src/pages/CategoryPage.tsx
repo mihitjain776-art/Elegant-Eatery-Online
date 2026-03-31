@@ -15,32 +15,34 @@ import { useLang } from "@/context/LanguageContext";
 import { UI, CATEGORY_NAME_HI, MENU_ITEM_NAME_HI } from "@/data/translations";
 import { formatCurrency, cn } from "@/lib/utils";
 
-const CATEGORY_EMOJI: Record<string, string> = {
-  Beverages: "☕",
-  "Maggi Special": "🍜",
-  "Italian Cafe": "🫖",
-  "Tandoori Tikka": "🔥",
-  "South Indian": "🥥",
-  "Desi Snack": "🥘",
-  Mocktails: "🍹",
-  "Sandwich & Burgers": "🍔",
-  Pizzeria: "🍕",
-  Pasta: "🍝",
-  Shakes: "🥤",
-  Desserts: "🍫",
-  Soup: "🥣",
-  Chinese: "🥢",
-  "Mini Meal": "🍱",
-  "Salad & Papad": "🥗",
-  Raita: "🥛",
-  "Dal Main Course": "🍲",
-  "Special Paneer": "🧀",
-  "Indian Special": "🍛",
-  "Rajasthani Special": "👑",
-  "Golden Rice": "🍚",
-  Tandoor: "🫓",
-  "Ice Cream": "🍦",
-  "Special Combos": "🎯",
+const BASE = import.meta.env.BASE_URL;
+
+const CATEGORY_IMAGE: Record<string, string> = {
+  "Beverages":         `${BASE}images/categories/beverages.png`,
+  "Maggi Special":     `${BASE}images/categories/maggi-special.png`,
+  "Italian Cafe":      `${BASE}images/categories/italian-cafe.png`,
+  "Tandoori Tikka":    `${BASE}images/categories/tandoori-tikka.png`,
+  "South Indian":      `${BASE}images/categories/south-indian.png`,
+  "Desi Snack":        `${BASE}images/categories/desi-snack.png`,
+  "Mocktails":         `${BASE}images/categories/mocktails.png`,
+  "Sandwich & Burgers":`${BASE}images/categories/sandwich-burgers.png`,
+  "Pizzeria":          `${BASE}images/categories/pizzeria.png`,
+  "Pasta":             `${BASE}images/categories/pasta.png`,
+  "Shakes":            "https://images.unsplash.com/photo-1568702846-7e20f92c8e7?auto=format&fit=crop&w=400&h=200&q=80",
+  "Desserts":          "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=400&h=200&q=80",
+  "Soup":              "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=400&h=200&q=80",
+  "Chinese":           "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=400&h=200&q=80",
+  "Mini Meal":         "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=400&h=200&q=80",
+  "Salad & Papad":     "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400&h=200&q=80",
+  "Raita":             "https://images.unsplash.com/photo-1571160862942-03ac6d3e0a44?auto=format&fit=crop&w=400&h=200&q=80",
+  "Dal Main Course":   "https://images.unsplash.com/photo-1548943487-a2e4e43b4853?auto=format&fit=crop&w=400&h=200&q=80",
+  "Special Paneer":    "https://images.unsplash.com/photo-1631942696687-5be0e1b9e1f8?auto=format&fit=crop&w=400&h=200&q=80",
+  "Indian Special":    "https://images.unsplash.com/photo-1585064474703-4d5c4c25bc54?auto=format&fit=crop&w=400&h=200&q=80",
+  "Rajasthani Special":"https://images.unsplash.com/photo-1574781862393-f2f16a5fc1be?auto=format&fit=crop&w=400&h=200&q=80",
+  "Golden Rice":       "https://images.unsplash.com/photo-1563379091339-03246963d7d4?auto=format&fit=crop&w=400&h=200&q=80",
+  "Tandoor":           "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=400&h=200&q=80",
+  "Ice Cream":         "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=400&h=200&q=80",
+  "Special Combos":    "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&h=200&q=80",
 };
 
 function SubcategoryIcon({ name }: { name: string }) {
@@ -132,11 +134,13 @@ export default function CategoryPage() {
     );
   }
 
+  const categoryImg = CATEGORY_IMAGE[category] ?? `${BASE}images/dish-placeholder.png`;
+
   return (
     <div
-      className="pt-24 pb-40 min-h-screen relative"
+      className="pb-40 min-h-screen relative"
       style={{
-        backgroundImage: `url(${import.meta.env.BASE_URL}images/texture-bg.jpg)`,
+        backgroundImage: `url(${BASE}images/texture-bg.jpg)`,
         backgroundSize: "600px auto",
         backgroundRepeat: "repeat",
       }}
@@ -144,25 +148,39 @@ export default function CategoryPage() {
       {/* Texture overlay */}
       <div className="absolute inset-0 bg-background/72 pointer-events-none" />
 
-      <div className="relative z-10 container mx-auto px-4 max-w-2xl">
-        {/* Header */}
-        <div className="flex items-center gap-3 mb-8">
-          <button
-            onClick={() => setLocation("/")}
-            className="p-2 rounded-full hover:bg-white/60 backdrop-blur-sm transition-colors text-muted-foreground shrink-0"
-          >
-            <ArrowLeft size={20} />
-          </button>
-          <div>
-            <p className="text-muted-foreground text-xs uppercase tracking-widest">
-              {t.ourMenu}
-            </p>
-            <h1 className="font-display text-2xl md:text-3xl font-bold text-foreground flex items-center gap-2">
-              <span>{CATEGORY_EMOJI[category] ?? "🍽️"}</span>
-              {displayCategoryName}
-            </h1>
-          </div>
+      {/* Category banner */}
+      <div className="relative z-10 w-full h-44 md:h-56 overflow-hidden">
+        <img
+          src={categoryImg}
+          alt={category}
+          className="w-full h-full object-cover"
+          onError={(e) => {
+            (e.currentTarget as HTMLImageElement).src = `${BASE}images/dish-placeholder.png`;
+          }}
+        />
+        {/* Dark gradient so the back button and title are readable */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/50" />
+
+        {/* Back button */}
+        <button
+          onClick={() => setLocation("/")}
+          className="absolute top-14 left-4 p-2 rounded-full bg-black/30 hover:bg-black/50 backdrop-blur-sm transition-colors text-white"
+        >
+          <ArrowLeft size={20} />
+        </button>
+
+        {/* Title overlay on banner */}
+        <div className="absolute bottom-0 left-0 right-0 px-4 pb-4">
+          <p className="text-white/70 text-xs uppercase tracking-widest mb-0.5">
+            {t.ourMenu}
+          </p>
+          <h1 className="font-display text-2xl md:text-3xl font-bold text-white drop-shadow-md">
+            {displayCategoryName}
+          </h1>
         </div>
+      </div>
+
+      <div className="relative z-10 container mx-auto px-4 max-w-2xl mt-6">
 
         {/* Items grouped by subcategory */}
         {groups.map(([subcat, items]) => (
